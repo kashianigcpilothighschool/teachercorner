@@ -28,10 +28,10 @@ body{font-family:'Plus Jakarta Sans','Noto Sans Bengali',system-ui,sans-serif;ba
 /* ---------- hero ---------- */
 .hero{position:relative;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,#7A5CFF55,transparent 60%),radial-gradient(900px 400px at 0% 110%,#2F5BFF66,transparent 60%),#0F1B3D;padding:calc(env(safe-area-inset-top) + 22px) 0 70px;border-radius:0 0 32px 32px}
 .bar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-.brand{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;min-width:0;text-align:left}
+.brand{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;min-width:0;text-align:center}
 .logo{flex:none;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--gold),#FF8A5B);box-shadow:0 6px 18px rgba(242,181,68,.35)}
 .brand b{display:block;font-weight:800;font-size:clamp(21px,4.6vw,32px);line-height:1.2;letter-spacing:-.02em}
-.brand small{color:#AAB6DA;font-size:clamp(13px,2.4vw,15px)}
+.brand small{display:block;color:#AAB6DA;font-size:clamp(13px,2.4vw,15px)}
 .clock{position:absolute;top:0;right:0;text-align:right;font-size:12.5px;color:#AAB6DA;white-space:nowrap}
 .clock b{display:block;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 h1{text-align:center;margin:26px 0 4px;font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
@@ -1489,7 +1489,7 @@ boot();
 html{-webkit-text-size-adjust:100%}
 body{font-family:'Noto Sans Bengali','Kalpurush',system-ui,sans-serif;font-size:15px;line-height:1.55;color:var(--ink);min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 70px);background:var(--bg);-webkit-font-smoothing:antialiased}
 .kalpurush{--pf:'Kalpurush','Noto Sans Bengali',sans-serif}.noto-bengali{--pf:'Noto Sans Bengali',sans-serif}.solaiman{--pf:'SolaimanLipi','Noto Sans Bengali',sans-serif}
-.wrap{max-width:780px;margin:0 auto}
+.wrap{max-width:920px;margin:0 auto}
 .off{display:none!important}
 button,select,input,textarea{font-family:inherit}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
@@ -1513,22 +1513,25 @@ button,select,input,textarea{font-family:inherit}
 .segmented button:hover:not(.active){color:var(--ink)}
 
 /* ---------- মূল কার্ড ---------- */
-.main-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;box-shadow:var(--shadow)}
-.typebox{margin-bottom:22px}
-.gate-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.gate-search{position:relative;flex:1 1 220px;min-width:160px}
+.main-card{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;box-shadow:var(--shadow)}
+.typebox{order:1;flex:1 1 190px;margin:0}
+.gate-line{order:2;flex:2 1 290px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.gate-search{position:relative;flex:1 1 150px;min-width:140px}
 .gate-search>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.9rem;pointer-events:none;opacity:.7}
 .gate-input{width:100%;font-size:.95rem;padding:12px 38px 12px 40px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
 .gate-input::placeholder{color:var(--mut)}
 .gate-input:focus{outline:none;border-color:var(--brand);background:var(--card);box-shadow:0 0 0 4px var(--glow)}
 .gate-input.invalid{border-color:var(--red)}
 .gate-clear{display:none;position:absolute;right:9px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;background:var(--line);color:var(--mut);cursor:pointer;font-size:.68rem}
-.gate-btn{flex:none;padding:12px 24px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.gate-btn{flex:none;min-height:47px;padding:12px 24px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
 .gate-btn:hover{background:var(--brand-d)}.gate-btn:active{transform:scale(.98)}.gate-btn:disabled{opacity:.6;cursor:default}
-#gate{display:flex;flex-wrap:wrap;gap:10px}
-#gate .gate-line,#gate .vmsg{flex:1 1 100%}
-.manual-btn{flex:1 1 220px;margin:0;background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:14px;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+#gate{display:contents}
+#gate .vmsg{order:4;flex:1 1 100%;margin:0}
+#updBtn{order:5}#newBtn{order:6}
+#formBody{order:7;flex:1 1 100%;min-width:0}
+.manual-btn{flex:1 1 220px;min-height:47px;margin:0;background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:14px;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .manual-btn:hover{background:var(--tint);border-color:var(--brand);color:var(--brand)}
+#manualBtn{order:3;flex:0 0 auto;white-space:nowrap}
 .vmsg{display:none;font-size:.8rem;color:var(--red);margin-top:-2px}.vmsg.show{display:block}
 
 /* ---------- অগ্রগতি ---------- */
@@ -1577,6 +1580,32 @@ button,select,input,textarea{font-family:inherit}
 .rp-tw{overflow-x:auto;margin-bottom:35px}
 .rp-table{width:100%;border-collapse:collapse;line-height:1.5;font-size:.8rem}
 .rp-table th,.rp-table td{border:1px solid #555;padding:6px 5px;text-align:center;white-space:pre-line;vertical-align:middle}
+
+/* ---------- প্রোফাইল নিবন্ধন / সম্পাদনা ---------- */
+.prof-banner{display:none;flex-direction:column;gap:2px;margin-bottom:22px;padding:14px 16px;border-radius:14px;background:var(--tint);border:1px solid var(--brand)}
+.prof-banner b{font-size:1rem;color:var(--brand)}
+.prof-banner span{font-size:.82rem;color:var(--mut)}
+.prof-strip{display:none;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:20px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--tint);border:1px solid transparent;font-size:.85rem;font-weight:600;color:var(--brand)}
+.prof-strip.warn{background:var(--soft);border-color:#D9A441;color:var(--ink)}
+.chip-btn{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:.84rem;font-weight:700;padding:9px 16px;border-radius:12px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip-btn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+body.prof .typebox,body.prof #gate,body.prof #genBtn,body.prof #acts,body.prof #profStrip{display:none!important}
+body.prof .prof-banner{display:flex}
+#regBtn{background:var(--brand);border-color:var(--brand);color:#fff}
+#regBtn:hover{background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+#regBtn:disabled{opacity:.6;cursor:default}
+body.prof #regActs{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.field select:disabled{opacity:.75;cursor:not-allowed}
+
+/* ---------- ইনডেক্স যাচাইয়ের ডায়ালগ ---------- */
+dialog{margin:auto;width:min(92vw,400px);border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(8,18,13,.55)}
+#verDlg .dlg-t{font-size:1.05rem;font-weight:700}
+#verDlg .dlg-s{font-size:.85rem;color:var(--mut);margin:4px 0 14px}
+#verDlg .gate-input{padding:12px 14px}
+#verDlg .vmsg{margin:8px 0 0}
+#verDlg .dlg-a{display:flex;gap:10px;margin-top:16px}
+#verDlg .dlg-a button{flex:1;margin:0;min-width:0}
 
 /* ---------- বার্তা (toast) ---------- */
 .notification{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;max-width:calc(100% - 28px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-size:.88rem;font-weight:600;transform:translate(-50%,-160%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:1000;box-shadow:0 16px 32px -10px rgba(0,0,0,.4)}
@@ -1634,11 +1663,14 @@ button,select,input,textarea{font-family:inherit}
         <button type="button" class="gate-btn" id="quickBtn">খুঁজুন</button>
       </div>
       <div class="vmsg" id="quickErr"></div>
-      <button type="button" class="manual-btn" id="manualBtn">✎ ইনডেক্স ছাড়াই হাতে লিখে তৈরি করুন</button>
+      <button type="button" class="manual-btn" id="updBtn">✏️ তথ্য হালনাগাদ করুন</button>
       <button type="button" class="manual-btn" id="newBtn">➕ নতুন শিক্ষক নিবন্ধন করুন</button>
+      <button type="button" class="manual-btn" id="manualBtn">✎ ইনডেক্স ছাড়াই হাতে লিখে তৈরি করুন</button>
     </div>
 
     <div id="formBody" style="display:none">
+      <div class="prof-banner" id="profBanner"><b id="profTitle"></b><span id="profSub"></span></div>
+      <div class="prof-strip" id="profStrip"><span id="profInfo"></span><button type="button" class="chip-btn" id="editBtn">✏️ তথ্য হালনাগাদ</button></div>
       <div class="step-progress"><span class="step-note">ঘর পূরণের অগ্রগতি</span><div class="step-track"><div class="step-fill" id="pFill"></div></div><span class="step-note" id="pNote">০/০</span></div>
 
       <div class="section" id="s1">
@@ -1683,7 +1715,8 @@ button,select,input,textarea{font-family:inherit}
       </div>
 
       <div class="action-buttons" id="regActs" style="margin:0 0 14px">
-        <button type="button" class="action-btn" id="regBtn">💾 নতুন শিক্ষক নিবন্ধন সংরক্ষণ</button>
+        <button type="button" class="action-btn" id="regBtn">💾 নিবন্ধন সংরক্ষণ করুন</button>
+        <button type="button" class="action-btn" id="regCancel">✕ বাতিল</button>
         <button type="button" class="action-btn reset-btn" id="regDel">🗑️ নিবন্ধন মুছুন</button>
       </div>
       <button type="button" class="generate-btn" id="genBtn">✒️ সাবমিট করুন</button>
@@ -1697,6 +1730,13 @@ button,select,input,textarea{font-family:inherit}
 
   <div class="result-card" id="result"><div class="result-paper" id="paper"></div></div>
 </div>
+<dialog id="verDlg" class="no-print">
+  <div class="dlg-t" id="verTitle"></div>
+  <p class="dlg-s">তথ্য হালনাগাদের আগে ইনডেক্স নম্বর মিলিয়ে নেওয়া হবে।</p>
+  <input id="verIdx" class="gate-input" inputmode="numeric" placeholder="ইনডেক্স নম্বর" autocomplete="off" aria-label="ইনডেক্স নম্বর">
+  <div class="vmsg" id="verErr"></div>
+  <div class="dlg-a"><button type="button" class="action-btn" id="verCancel">বাতিল</button><button type="button" class="gate-btn" id="verOk">যাচাই করুন</button></div>
+</dialog>
 <div class="notification" id="note"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>
@@ -1727,7 +1767,7 @@ let toastT;
 function toast(msg, type) { const n = $("note"); n.textContent = msg; n.className = "notification show" + (type === "error" ? " error" : ""); clearTimeout(toastT); toastT = setTimeout(() => n.classList.remove("show"), 2600); }
 
 function changeFont(f, silent) {
-  document.body.className = f;
+  ["kalpurush","noto-bengali","solaiman"].forEach((x) => document.body.classList.remove(x)); document.body.classList.add(f);
   document.querySelectorAll(".font-btn").forEach((b) => b.classList.remove("active"));
   $("fb-" + f).classList.add("active");
   lsSet("cert.font", f);
@@ -1924,16 +1964,19 @@ const TYPES = {
   } }
 };
 let type = "general";
+/* প্রোফাইল মোড: একবার নিবন্ধন/সম্পাদনায় সব ব্যক্তিগত ঘর একসাথে দেখায় — সব ধরনের পত্রে ব্যবহার হয় */
+let PROF = false, PROF_NEW = false, PROF_SNAP = null;
+const PROF_REQ = ["idx","desig","father","mother","dob","village","post","upazila","district","join"];
 const fieldEl = (id) => (id === "name" ? $("nameSel") : $(id)).closest(".field");
-const reqIds = () => { const T = TYPES[type], o = T.opt || []; return T.use.filter((i) => o.indexOf(i) < 0).concat(T.noName ? [] : ["name"]); };
+const reqIds = () => { if (PROF) return PROF_REQ.concat(["name"]); const T = TYPES[type], o = T.opt || []; return T.use.filter((i) => o.indexOf(i) < 0).concat(T.noName ? [] : ["name"]); };
 function applyType() {
-  const T = TYPES[type], req = reqIds();
-  ["name"].concat(ALLF).forEach((id) => { const on = id === "name" ? !T.noName : T.use.indexOf(id) >= 0, f = fieldEl(id); f.classList.toggle("off", !on); f.classList.toggle("rq", req.indexOf(id) >= 0); f.classList.remove("bad"); });
+  const T = TYPES[type], req = reqIds(), noName = !PROF && !!T.noName, use = PROF ? PERSON : T.use;
+  ["name"].concat(ALLF).forEach((id) => { const on = id === "name" ? !noName : use.indexOf(id) >= 0, f = fieldEl(id); f.classList.toggle("off", !on); f.classList.toggle("rq", req.indexOf(id) >= 0); f.classList.remove("bad"); });
   document.querySelectorAll("#formBody .row").forEach((r) => r.classList.toggle("off", ![...r.children].some((c) => !c.classList.contains("off"))));
   document.querySelectorAll("#formBody .section").forEach((s) => s.classList.toggle("off", ![...s.querySelectorAll(".row")].some((r) => !r.classList.contains("off"))));
-  $("nameIn").style.display = (!T.noName && $("nameSel").value === "__other") ? "block" : "none";
-  $("gate").classList.toggle("off", !!T.noName);
-  if (T.noName) showForm(); else updateProgress();
+  $("nameIn").style.display = (!noName && $("nameSel").value === "__other") ? "block" : "none";
+  $("gate").classList.toggle("off", noName);
+  if (noName) showForm(); else updateProgress();
   regUi();
 }
 $("docType").onchange = () => { type = $("docType").value; lsSet(LS.type, type); applyType(); $("result").style.display = "none"; $("acts").style.display = "none"; };
@@ -1952,15 +1995,17 @@ function savePerson() {
 const saveGlobals = () => lsSet(LS.extra, Object.fromEntries(GLOBALS.map((f) => [f, $(f).value])));
 const isCustom = (n) => CUSTOM.some((c) => normName(c.name) === n);
 function regUi() {
-  const show = !TYPES[type].noName, other = $("nameSel").value === "__other", cust = !other && isCustom(curName());
-  $("regActs").style.display = show ? "flex" : "none";
-  $("regBtn").textContent = other ? "💾 নতুন শিক্ষক নিবন্ধন সংরক্ষণ" : "💾 তথ্য সংরক্ষণ / হালনাগাদ (সার্ভারেও)";
-  $("regDel").style.display = show && cust ? "" : "none";
+  const other = $("nameSel").value === "__other", cust = !other && isCustom(curName());
+  $("regActs").style.display = PROF ? "flex" : "none";
+  $("regBtn").textContent = PROF_NEW ? "💾 নিবন্ধন সংরক্ষণ করুন" : "💾 হালনাগাদ সংরক্ষণ করুন";
+  $("regDel").style.display = PROF && cust ? "" : "none";
+  profStripUi();
 }
 async function registerTeacher() {
   const n = curName();
   if (!n) { toast("শিক্ষকের নাম লিখুন", "error"); $("nameIn").focus(); return; }
   if (!val("idx")) { fieldEl("idx").classList.add("bad"); toast("ইনডেক্স নম্বর লিখুন", "error"); $("idx").focus(); return; }
+  if (PROF && !validate()) { toast("লাল চিহ্নিত ঘরগুলো পূরণ করুন", "error"); return; }
   const index = en(val("idx")), inServer = TEACHERS.some((t) => !t.custom && normName(t.name) === n), i = CUSTOM.findIndex((c) => normName(c.name) === n);
   /* ১) এই ডিভাইসে সংরক্ষণ */
   if (!inServer) { const rec = { name: n, designation: val("desig") }; if (i >= 0) CUSTOM[i] = rec; else CUSTOM.push(rec); lsSet(LS.custom, CUSTOM); }
@@ -1968,12 +2013,12 @@ async function registerTeacher() {
   const m = lsGet(LS.idx, {}); m[n] = idxHash(n, index); lsSet(LS.idx, m);
   mergeCustom(); renderNames(n); $("nameSel").value = n; onNameChange(true);
   /* ২) সার্ভারে সংরক্ষণ (সব ডিভাইসে পাওয়ার জন্য) */
-  if (!online()) { toast(n + " — এই ডিভাইসে সংরক্ষিত; ইন্টারনেট এলে আবার চাপলে সার্ভারেও যাবে"); return; }
+  if (!online()) { toast(n + " — এই ডিভাইসে সংরক্ষিত; ইন্টারনেট এলে তথ্য হালনাগাদ করে আবার সংরক্ষণ করুন"); if (PROF) exitProfile(); return; }
   const btn = $("regBtn"), label = btn.textContent; btn.disabled = true; btn.textContent = "সংরক্ষণ হচ্ছে...";
   try {
     const data = {}; SRV_KEYS.forEach((k) => { if ($(k) && val(k)) data[k] = val(k); });
     const r = await srvSave(n, val("desig"), index, data);
-    if (r.success) toast(n + (r.action === "added" ? " — নিবন্ধন সার্ভারেও সংরক্ষিত হয়েছে" : " — তথ্য সার্ভারে হালনাগাদ হয়েছে"));
+    if (r.success) { toast(n + (r.action === "added" ? " — নিবন্ধন সংরক্ষিত হয়েছে, এখন সব ধরনের পত্রে ব্যবহার করা যাবে" : " — প্রোফাইল হালনাগাদ হয়েছে")); if (PROF) exitProfile(); }
     else toast("❌ " + (r.error || "সার্ভারে সংরক্ষণ হয়নি") + " (এই ডিভাইসে সংরক্ষিত আছে)", "error");
   } catch (e) { toast("❌ " + srvErrText(e) + " (এই ডিভাইসে সংরক্ষিত আছে)", "error"); }
   finally { btn.disabled = false; btn.textContent = label; regUi(); }
@@ -1990,11 +2035,83 @@ async function unregisterTeacher() {
   delete PEOPLE[n]; lsSet(LS.people, PEOPLE);
   const m = lsGet(LS.idx, {}); delete m[n]; lsSet(LS.idx, m);
   TEACHERS = TEACHERS.filter((t) => !(t.custom && normName(t.name) === n));
-  renderNames(); onNameChange(true); toast("নিবন্ধন মুছে ফেলা হয়েছে" + srvNote);
+  renderNames(); onNameChange(true); if (PROF) exitProfile(); toast("নিবন্ধন মুছে ফেলা হয়েছে" + srvNote);
 }
 $("regBtn").onclick = registerTeacher;
 $("regDel").onclick = unregisterTeacher;
-$("newBtn").onclick = () => { showForm(); $("nameSel").value = "__other"; onNameChange(false); $("formBody").scrollIntoView({ behavior: "smooth" }); };
+/* ইনডেক্স মেলানো: অনলাইনে সার্ভার (get_profile), অফলাইনে/স্থানীয় নিবন্ধনে এই ডিভাইসের hash */
+async function verifyIndex(name, index) {
+  const local = () => (lsGet(LS.idx, {})[name] === idxHash(name, index));
+  if (isCustom(name)) return { ok: local(), data: null };
+  if (online()) {
+    try {
+      const sd = await srvGet(name, index);
+      if (sd !== null) { const m = lsGet(LS.idx, {}); m[name] = idxHash(name, index); lsSet(LS.idx, m); return { ok: true, data: sd }; }
+      return { ok: false };
+    } catch (e) { if (e && e.locked) return { ok: false, locked: true }; }
+  }
+  return { ok: local(), data: null, offline: true };
+}
+const lbl = (id) => { const l = fieldEl(id).querySelector("label"); return l ? l.textContent.replace("*", "").trim() : id; };
+function profStripUi() {
+  const strip = $("profStrip"), show = !PROF && !TYPES[type].noName && $("nameSel").value !== "__other";
+  strip.style.display = show ? "flex" : "none";
+  if (!show) return;
+  const miss = PROF_REQ.filter((id) => !val(id));
+  strip.classList.toggle("warn", miss.length > 0);
+  $("profInfo").textContent = miss.length
+    ? "প্রোফাইলে বাকি: " + miss.slice(0, 3).map(lbl).join(", ") + (miss.length > 3 ? " ও আরও " + bn(miss.length - 3) + "টি" : "")
+    : "✅ প্রোফাইল সম্পূর্ণ — সব ধরনের পত্রে এই তথ্য বসবে";
+}
+function enterProfile(isNew) {
+  if (!isNew && (!curName() || $("nameSel").value === "__other")) { toast("আগে শিক্ষক নির্বাচন করুন", "error"); return; }
+  const n0 = curName();
+  PROF_SNAP = isNew ? null : { name: n0, data: PEOPLE[n0] ? JSON.parse(JSON.stringify(PEOPLE[n0])) : null };
+  PROF = true; PROF_NEW = !!isNew; document.body.classList.add("prof");
+  $("result").style.display = "none"; $("acts").style.display = "none";
+  showForm();
+  if (isNew) { $("nameSel").value = "__other"; onNameChange(false); }
+  $("nameSel").disabled = true;
+  $("profTitle").textContent = isNew ? "নতুন শিক্ষক নিবন্ধন" : "তথ্য হালনাগাদ — " + n0;
+  $("profSub").textContent = isNew ? "একবার সব তথ্য দিলেই সব ধরনের প্রত্যয়ন ও সনদে নিজে থেকে বসবে।" : "এখানে বদলালে সব ধরনের পত্রে নতুন তথ্য বসবে। ইনডেক্স নম্বর দিয়েই আপনার পরিচয় যাচাই হয়।";
+  applyType();
+  $("formBody").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function exitProfile() {
+  PROF = false; PROF_NEW = false; PROF_SNAP = null; document.body.classList.remove("prof");
+  $("nameSel").disabled = false; applyType();
+}
+$("newBtn").onclick = () => enterProfile(true);
+$("editBtn").onclick = () => {
+  const n = curName(); if (!n || $("nameSel").value === "__other") { toast("আগে শিক্ষক নির্বাচন করুন", "error"); return; }
+  $("verTitle").textContent = n; $("verIdx").value = ""; $("verErr").classList.remove("show"); $("verIdx").classList.remove("invalid");
+  $("verDlg").showModal(); $("verIdx").focus();
+};
+$("verCancel").onclick = () => $("verDlg").close();
+$("verIdx").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("verOk").click(); } });
+$("verIdx").addEventListener("input", () => { $("verErr").classList.remove("show"); $("verIdx").classList.remove("invalid"); });
+$("verOk").onclick = async () => {
+  const n = curName(), idx = $("verIdx").value.trim(), btn = $("verOk"), bad = (m) => { $("verErr").textContent = m; $("verErr").classList.add("show"); $("verIdx").classList.add("invalid"); };
+  if (!idx) { bad("ইনডেক্স নম্বর লিখুন"); return; }
+  btn.disabled = true; btn.textContent = "যাচাই হচ্ছে...";
+  try {
+    const v = await verifyIndex(n, en(idx));
+    if (!v.ok) { bad(v.locked ? "অনেকবার ভুল দেওয়া হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন" : "ইনডেক্স নম্বর মেলেনি"); return; }
+    $("verDlg").close();
+    if (v.data && Object.keys(v.data).length) { const merged = Object.assign({}, PEOPLE[n] || {}); SRV_KEYS.forEach((k) => { if (v.data[k]) merged[k] = v.data[k]; }); PEOPLE[n] = merged; }
+    PEOPLE[n] = Object.assign({}, PEOPLE[n] || {}, { idx: en(idx) }); lsSet(LS.people, PEOPLE); loadPerson(n);
+    enterProfile(false);
+    if (v.offline) toast("অফলাইনে এই ডিভাইসের তথ্য দিয়ে মেলানো হয়েছে; সার্ভারে সংরক্ষণের সময় আবার যাচাই হবে");
+  } finally { btn.disabled = false; btn.textContent = "যাচাই করুন"; }
+};
+$("regCancel").onclick = () => {
+  const snap = PROF_SNAP, wasNew = PROF_NEW;
+  if (snap) { if (snap.data) PEOPLE[snap.name] = snap.data; else delete PEOPLE[snap.name]; lsSet(LS.people, PEOPLE); }
+  else { const n = curName(); if (n && !isCustom(n) && !TEACHERS.some((t) => normName(t.name) === n)) { delete PEOPLE[n]; lsSet(LS.people, PEOPLE); } }
+  exitProfile();
+  if (wasNew) { renderNames(lsGet(LS.last, "")); onNameChange(false); } else if (snap) loadPerson(snap.name);
+  toast("বাতিল করা হয়েছে");
+};
 function onNameChange(soft) {
   const other = $("nameSel").value === "__other";
   $("nameIn").style.display = (other && !TYPES[type].noName) ? "block" : "none";
@@ -2012,8 +2129,9 @@ function qErr(m) { qi.classList.add("invalid"); qe.textContent = m; qe.classList
 qi.addEventListener("input", () => { $("quickClear").style.display = qi.value ? "block" : "none"; qi.classList.remove("invalid"); qe.classList.remove("show"); });
 $("quickClear").onclick = () => { qi.value = ""; qi.dispatchEvent(new Event("input")); qi.focus(); };
 qi.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); findTeacher(); } });
-$("quickBtn").onclick = findTeacher;
-async function findTeacher() {
+$("quickBtn").onclick = () => findTeacher();
+$("updBtn").onclick = () => { if (!qi.value.trim()) { qErr("তথ্য হালনাগাদ করতে আগে ইনডেক্স নম্বর লিখুন"); qi.focus(); return; } findTeacher(true); };
+async function findTeacher(thenEdit) {
   const index = qi.value.trim(), btn = $("quickBtn");
   qe.classList.remove("show"); qi.classList.remove("invalid");
   if (!index) { qErr("ইনডেক্স নম্বর লিখুন"); return; }
@@ -2026,6 +2144,10 @@ async function findTeacher() {
     }
     if (found.length === 1) {
       const name = found[0];
+      if (thenEdit === true) {
+        const v = await verifyIndex(name, en(index));
+        if (!v.ok) { qErr(v.locked ? "অনেকবার ভুল দেওয়া হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন" : "ইনডেক্স নম্বর মেলেনি"); return; }
+      }
       if (!TEACHERS.some((t) => normName(t.name) === name)) { TEACHERS.push({ name, designation: "" }); }
       renderNames(name); $("nameSel").value = name; onNameChange(false);
       if (!$("idx").value) $("idx").value = en(index);
@@ -2042,6 +2164,7 @@ async function findTeacher() {
       }
       savePerson(); showForm(); qi.classList.remove("invalid");
       toast(name + (fromSrv ? " — সার্ভার থেকে তথ্য বসানো হয়েছে" : " — তথ্য বসানো হয়েছে"));
+      if (thenEdit === true) enterProfile(false);
     } else if (found.length > 1) qErr("একাধিক শিক্ষকের সাথে মিলেছে, নাম নির্বাচন করুন");
     else if (navigator.onLine === false) qErr("অফলাইনে এই ডিভাইসে এই ইনডেক্স পাওয়া গেল না। একবার ইন্টারনেট চালু করে চেষ্টা করুন");
     else qErr("এই ইনডেক্স নম্বরে কোনো শিক্ষক পাওয়া যায়নি");
@@ -2050,7 +2173,7 @@ async function findTeacher() {
 
 /* ---------- অগ্রগতি, যাচাই, সাবমিট ---------- */
 const isFilled = (id) => id === "name" ? !!curName() : !!val(id);
-function updateProgress() { const r = reqIds(), n = r.filter(isFilled).length; $("pFill").style.width = (r.length ? n / r.length * 100 : 0) + "%"; $("pNote").textContent = bn(n) + "/" + bn(r.length); }
+function updateProgress() { const r = reqIds(), n = r.filter(isFilled).length; $("pFill").style.width = (r.length ? n / r.length * 100 : 0) + "%"; $("pNote").textContent = bn(n) + "/" + bn(r.length); profStripUi(); }
 function validate() { let ok = true; reqIds().forEach((id) => { const g = isFilled(id); fieldEl(id).classList.toggle("bad", !g); ok = g && ok; }); return ok; }
 PERSON.concat(GLOBALS, ["nameIn"]).forEach((f) => $(f).addEventListener("input", () => {
   if (f !== "nameIn") fieldEl(f).classList.remove("bad");
