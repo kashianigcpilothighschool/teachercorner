@@ -130,12 +130,13 @@ const SERVICES = [
   { cat: "Academics", icon: "📝", c: "#E7EDFF", name: "Marksheet", g1: "#2F5BFF", g2: "#7A5CFF", desc: "Enter subject-wise marks, see GPA instantly, then print or save as PDF.", url: "?v=marksheet", tag: "Only SubjectTeacher", feature: true },
   { cat: "Academics", icon: "🏆", c: "#FFF1D6", name: "Result Desk", g1: "#F5A524", g2: "#F5703D", desc: "Class teachers prepare, review and finalize exam results here.", url: "https://link-kashianigcpilothighschool.vercel.app/search?q=admin&oq=&gs_lcrp=EgZjaHJvbWUqCQgFECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyEggCECMYJxjqAhjwBRieBhiiBzIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyCQgFECMYJxjqAjIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQozMzI0NzFqMGo3&sourceid=chrome&source=chrome.ob&ie=UTF-8&sid=1FNypjI4kZV1qS8gQ4a72ILMSpnywLFekggV", tag: "Only ClassTeacher" },
   { cat: "Academics", icon: "🗓️", c: "#E3F6EC", name: "Attendance Sheet", g1: "#10B981", g2: "#34D3A0", desc: "Monthly attendance by class; tap to mark, then print or save as PDF.", url: "?v=attendance", tag: "Teachers" },
-  { cat: "Academics", icon: "🚫", c: "#FBE7E2", name: "অনুপস্থিত শিক্ষার্থী", g1: "#EF4444", g2: "#FB923C", desc: "শ্রেণি অনুযায়ী শিক্ষার্থীর তালিকা থেকে কে কত দিন অনুপস্থিত তা লিখুন, তারপর প্রিন্ট বা PDF করুন।", url: "?v=absent", tag: "Teachers" },
+  { cat: "Academics", icon: "🚫", c: "#FBE7E2", name: "Absent Students", g1: "#EF4444", g2: "#FB923C", desc: "Record how many days each student was absent, class by class, then print or save as PDF.", url: "?v=absent", tag: "Teachers" },
+  { cat: "Academics", icon: "🕘", c: "#DFF3FA", name: "Class Routine", g1: "#0EA5E9", g2: "#6366F1", desc: "Build class-wise and teacher-wise weekly routines, then print or save as PDF.", url: "?v=routine", tag: "Teachers" },
+  { cat: "Academics", icon: "📄", c: "#EDE6FF", name: "Question Paper", g1: "#8B5CF6", g2: "#EC4899", desc: "Set questions, marks and time in a template, then print or save as PDF.", url: "?v=question", tag: "Teachers" },
   { cat: "Teacher", icon: "🌴", c: "#FFE6E0", name: "Casual leave", g1: "#FF5C5C", g2: "#FF8E53", desc: "Apply for leave and check its status.", url: LINK_SITE + "/casual_leave", tag: "Teacher" },
-  { cat: "Teacher", icon: "📝", c: "#E3F6EC", name: "পাঠ পরিকল্পনা", g1: "#E64980", g2: "#B94BDB", desc: "পাঠ পরিকল্পনা লিখে প্রিন্ট বা PDF করুন।", url: "?v=lesson", tag: "Teacher" },
-  { cat: "Teacher", icon: "📜", c: "#FFF1D6", name: "প্রত্যয়নপত্র", g1: "#F59F00", g2: "#FFCB3D", desc: "শিক্ষকের প্রত্যয়নপত্র তৈরি করে প্রিন্ট বা PDF করুন।", url: "?v=certificate", tag: "Teacher" },
-  { cat: "Teacher", icon: "🔗", c: "#EDE6FF", name: "All school links", g1: "#7950F2", g2: "#5C8DFA", desc: "Every service on the school Link site.", url: LINK_SITE + "/", tag: "Link site" },
-  { cat: "Notices", icon: "📢", c: "#DFF3FA", name: "Notices", g1: "#0EA5C4", g2: "#22D3EE", desc: "School announcements and circulars.", tag: "Soon" }
+  { cat: "Teacher", icon: "📝", c: "#E3F6EC", name: "Lesson Plan", g1: "#E64980", g2: "#B94BDB", desc: "Write a lesson plan, then print or save as PDF.", url: "?v=lesson", tag: "Teacher" },
+  { cat: "Teacher", icon: "📜", c: "#FFF1D6", name: "Certificate", g1: "#F59F00", g2: "#FFCB3D", desc: "Create a teacher's certificate, then print or save as PDF.", url: "?v=certificate", tag: "Teacher" },
+  { cat: "Teacher", icon: "🔗", c: "#EDE6FF", name: "All school links", g1: "#7950F2", g2: "#5C8DFA", desc: "Every service on the school Link site.", url: LINK_SITE + "/", tag: "Link site" }
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -2927,11 +2928,676 @@ init();
 </body>
 </html>
 </script>
+<script type="text/plain" id="rtnDoc"><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ক্লাস রুটিন</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FB;--surface:#fff;--ink:#0F1B3D;--mut:#64708F;--line:#E3E8F3;--brand:#2F5BFF;--nv:#16336B;--lb:#DCE8FA;--warn:#D92D20;--warnbg:#FEE4E2}
+@media (prefers-color-scheme:dark){:root{--bg:#0A1022;--surface:#121A33;--ink:#EEF2FF;--mut:#97A3C4;--line:#222D4F;--warnbg:#4A1D1D}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#0F1B3D;color:#fff}
+.top h1{margin:0;font-size:17px}
+.top a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:10px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 18px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:14px;color:var(--mut);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(135deg,#2F5BFF,#7A5CFF)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:15px}
+.hint{font-size:12.5px;color:var(--mut);margin:2px 0 0}
+label{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:4px}
+textarea{resize:vertical;min-height:110px;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.days label{display:flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.days input{width:auto;margin:0}
+.times{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.times b{font-size:13px}
+.times input{margin-top:0}
+button.b{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2F5BFF,#7A5CFF)}
+button.s{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;color:var(--ink);background:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.ed{overflow-x:auto}
+.ed table{border-collapse:collapse;min-width:100%}
+.ed th,.ed td{border:1px solid var(--line);padding:6px;vertical-align:top}
+.ed th{background:var(--bg);font-size:12.5px;white-space:nowrap}
+.ed th small{display:block;font-weight:400;color:var(--mut)}
+.ed td.dn{font-weight:700;white-space:nowrap;background:var(--bg)}
+.ed td.cell{min-width:150px}
+.ed td.cell input,.ed td.cell select{margin:0 0 4px;padding:6px 8px;font-size:13.5px}
+.ed td.cell select{margin-bottom:0}
+.ed td.cell.bad{background:var(--warnbg)}
+.ed td.brk{width:40px;text-align:center;color:var(--mut);font-size:12px;background:var(--bg)}
+.conf{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:13px;font-weight:600}
+.conf:empty{display:none}
+.pv{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.pv label{margin:0;flex:1;min-width:160px}
+.stage{overflow-x:auto;margin-top:14px}
+.sheet{width:297mm;min-height:210mm;margin:0 auto 18px;background:#fff;color:#000;padding:10mm 14mm;box-shadow:0 8px 30px rgba(15,27,61,.15);font-family:'Noto Serif Bengali',serif;font-size:11pt;line-height:1.5;border:2.4pt solid var(--nv);outline:1.2pt solid var(--nv);outline-offset:-3.4mm;page-break-after:always;break-after:page;position:relative}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.head{text-align:center;margin-bottom:3mm}
+.head .sch{font-size:19pt;font-weight:800;line-height:1.3;color:var(--nv)}
+.head .adr{font-size:10.5pt}
+.head .rule{height:1.4pt;background:var(--nv);margin:1.5mm 0 2.5mm}
+.head .pill{display:inline-block;background:var(--nv);color:#fff;border-radius:6mm;padding:.8mm 8mm;font-size:14pt;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.meta{display:flex;justify-content:space-between;gap:8mm;margin:3mm 0 2.5mm;font-weight:700;color:var(--nv)}
+.meta span b{color:#000;font-weight:800}
+table.r{width:100%;border-collapse:collapse;table-layout:fixed}
+table.r th,table.r td{border:.8pt solid var(--nv);padding:1.4mm 1.2mm;text-align:center;vertical-align:middle}
+table.r th{background:var(--lb);color:var(--nv);font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.r th small{display:block;font-weight:600;font-size:8.5pt;color:#000}
+table.r td.dn{width:25mm;font-weight:800;color:var(--nv);background:var(--lb);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.r td{height:18mm;font-size:10.5pt;line-height:1.3;word-break:break-word}
+table.r td b{display:block;font-weight:800}
+table.r td i{display:block;font-style:normal;font-size:9pt}
+table.r td.cf{background:#FEE4E2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.r th.bk,table.r td.bk{width:11mm;padding:0;background:#EEF2F8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.r td.bk span{writing-mode:vertical-rl;margin:auto;font-weight:800;color:var(--nv);font-size:10pt;line-height:1.7;letter-spacing:0}
+table.r td.bk span small{font-weight:600;font-size:8.5pt}
+.sign{display:flex;justify-content:space-between;gap:12mm;margin-top:10mm}
+.sign div{flex:0 0 55mm;text-align:center;border-top:.8pt solid var(--nv);padding-top:1mm;font-weight:700;color:var(--nv)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+@media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.times{grid-template-columns:70px 1fr 1fr}}
+@page{size:A4 landscape;margin:0}
+@media print{
+  body{background:#fff}
+  .top,.tabs,.panel,.no-print,.conf{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .stage{overflow:visible;margin:0}
+  .sheet{box-shadow:none;margin:0;width:297mm;height:209mm;min-height:0;overflow:hidden}
+}
+</style>
+</head>
+<body>
+<div class="top no-print"><h1>🕘 ক্লাস রুটিন</h1><a href="?">🏠 Hub</a></div>
+<div class="wrap">
+  <div class="tabs no-print" id="tabs">
+    <button type="button" data-t="setup" aria-pressed="true">১. সেটআপ</button>
+    <button type="button" data-t="edit" aria-pressed="false">২. রুটিন লিখুন</button>
+    <button type="button" data-t="view" aria-pressed="false">৩. প্রিন্ট / PDF</button>
+  </div>
+
+  <!-- ===== সেটআপ ===== -->
+  <section id="p-setup">
+    <div class="panel">
+      <h2>সাধারণ তথ্য</h2>
+      <div class="g2">
+        <label>রুটিনের শিরোনাম<input id="title" placeholder="সাপ্তাহিক ক্লাস রুটিন"></label>
+        <label>শিক্ষাবর্ষ<input id="year" placeholder="যেমন: ২০২৬"></label>
+      </div>
+      <label>কার্যকর তারিখ (ঐচ্ছিক)<input id="eff" placeholder="যেমন: ০১ জানুয়ারি ২০২৬ থেকে"></label>
+      <label>সপ্তাহের কার্যদিবস</label>
+      <div class="days" id="days"></div>
+    </div>
+
+    <div class="panel">
+      <h2>পিরিয়ড ও সময়</h2>
+      <div class="g3">
+        <label>দিনে মোট পিরিয়ড<input id="nPer" type="number" min="1" max="10"></label>
+        <label>বিরতির নাম<input id="brkLabel" placeholder="টিফিন"></label>
+        <label>কত নম্বর পিরিয়ডের পর বিরতি (০ = বিরতি নেই)<input id="brkAfter" type="number" min="0" max="9"></label>
+      </div>
+      <div class="g2">
+        <label>বিরতি শুরু<input id="brkS" type="time"></label>
+        <label>বিরতি শেষ<input id="brkE" type="time"></label>
+      </div>
+      <div id="times"></div>
+    </div>
+
+    <div class="panel">
+      <h2>শ্রেণি, শিক্ষক ও বিষয়</h2>
+      <p class="hint">প্রতি লাইনে একটি করে লিখুন। রুটিন লেখার পর কোনো নাম বদলালে ওই নামের আগের রুটিনের সাথে আর মিলবে না।</p>
+      <div class="g3">
+        <label>শ্রেণি / শাখা<textarea id="classes" placeholder="ষষ্ঠ (ক)&#10;ষষ্ঠ (খ)&#10;সপ্তম"></textarea></label>
+        <label>শিক্ষকের নাম<textarea id="teachers" placeholder="মো. আলম&#10;সুমি আক্তার"></textarea></label>
+        <label>বিষয় (দ্রুত বাছাইয়ের জন্য)<textarea id="subjects" placeholder="বাংলা&#10;ইংরেজি&#10;গণিত"></textarea></label>
+      </div>
+      <div class="btns">
+        <button type="button" class="b" id="toEdit">রুটিন লেখা শুরু করুন →</button>
+        <button type="button" class="s" id="bkDown">⬇️ ব্যাকআপ (JSON)</button>
+        <button type="button" class="s" id="bkUp">⬆️ ব্যাকআপ লোড</button>
+        <input type="file" id="bkFile" accept=".json,application/json" hidden>
+      </div>
+      <p class="hint">তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে। অন্য ফোন/কম্পিউটারে নিতে ব্যাকআপ ডাউনলোড করে লোড করুন।</p>
+    </div>
+  </section>
+
+  <!-- ===== রুটিন লিখুন ===== -->
+  <section id="p-edit" hidden>
+    <div class="panel">
+      <div class="g2">
+        <label>শ্রেণি বাছাই করুন<select id="edCls"></select></label>
+        <div class="btns" style="margin:0;align-self:end"><button type="button" class="s" id="clrCls">এই শ্রেণির রুটিন মুছুন</button></div>
+      </div>
+      <p class="hint">প্রতিটি ঘরে বিষয় লিখুন ও শিক্ষক বাছুন। একই শিক্ষক একই সময়ে দুই শ্রেণিতে দিলে ঘর লাল হবে।</p>
+      <div class="conf" id="conf"></div>
+      <div class="ed" id="ed" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ===== প্রিন্ট ===== -->
+  <section id="p-view" hidden>
+    <div class="panel no-print">
+      <div class="pv">
+        <label>ধরন
+          <select id="vMode"><option value="class">ক্লাসভিত্তিক রুটিন</option><option value="teacher">শিক্ষকভিত্তিক রুটিন</option></select>
+        </label>
+        <label>কোনটি দেখাবেন<select id="vTarget"></select></label>
+        <button type="button" class="b" id="printBtn">🖨️ প্রিন্ট / PDF</button>
+      </div>
+      <p class="hint">প্রিন্ট ডায়ালগে কাগজ A4, Landscape রাখুন। "সব" বাছলে প্রতিটি শ্রেণি/শিক্ষকের জন্য আলাদা পৃষ্ঠা হবে।</p>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const BN = "০১২৩৪৫৬৭৮৯";
+const bn = (s) => String(s).replace(/[0-9]/g, (d) => BN[d]);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const DAYS = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার"];
+const ORD = ["১ম", "২য়", "৩য়", "৪র্থ", "৫ম", "৬ষ্ঠ", "৭ম", "৮ম", "৯ম", "১০ম"];
+const KEY = "rtn_v1";
+
+function defaults() {
+  return {
+    title: "সাপ্তাহিক ক্লাস রুটিন", year: String(new Date().getFullYear()), eff: "",
+    days: [1, 2, 3, 4, 5], nPer: 7,
+    times: [["10:00", "10:40"], ["10:40", "11:20"], ["11:20", "12:00"], ["12:00", "12:40"], ["13:10", "13:50"], ["13:50", "14:30"], ["14:30", "15:10"], ["15:10", "15:50"], ["15:50", "16:30"], ["16:30", "17:10"]],
+    brk: { label: "টিফিন", after: 4, s: "12:40", e: "13:10" },
+    classes: [], teachers: [], subjects: [], cells: {}
+  };
+}
+let S = defaults();
+try { const x = JSON.parse(localStorage.getItem(KEY) || "null"); if (x && x.cells) S = Object.assign(defaults(), x); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const lines = (v) => [...new Set(v.split("\n").map((x) => x.trim()).filter(Boolean))];
+const ck = (c, d, p) => c + "|" + d + "|" + p;
+const cell = (c, d, p) => S.cells[ck(c, d, p)] || { s: "", t: "" };
+function t12(v) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(v || ""); if (!m) return "";
+  const h = +m[1] % 12 || 12; return bn(h + ":" + m[2]);
+}
+const range = (a, b) => (a && b ? t12(a) + " – " + t12(b) : "");
+const activeDays = () => S.days.slice().sort((a, b) => a - b);
+
+/* ---------- setup ---------- */
+function drawDays() {
+  $("days").innerHTML = DAYS.map((n, i) => `<label><input type="checkbox" data-d="${i}" ${S.days.includes(i) ? "checked" : ""}>${n}</label>`).join("");
+}
+function drawTimes() {
+  let h = "";
+  for (let i = 0; i < S.nPer; i++) {
+    const t = S.times[i] || ["", ""];
+    h += `<div class="times"><b>${ORD[i]} পিরিয়ড</b><input type="time" data-ti="${i}" data-k="0" value="${esc(t[0])}"><input type="time" data-ti="${i}" data-k="1" value="${esc(t[1])}"></div>`;
+  }
+  $("times").innerHTML = h;
+}
+function loadSetup() {
+  $("title").value = S.title; $("year").value = S.year; $("eff").value = S.eff;
+  $("nPer").value = S.nPer; $("brkLabel").value = S.brk.label; $("brkAfter").value = S.brk.after;
+  $("brkS").value = S.brk.s; $("brkE").value = S.brk.e;
+  $("classes").value = S.classes.join("\n"); $("teachers").value = S.teachers.join("\n"); $("subjects").value = S.subjects.join("\n");
+  drawDays(); drawTimes();
+}
+function readSetup() {
+  S.title = $("title").value.trim(); S.year = $("year").value.trim(); S.eff = $("eff").value.trim();
+  let n = parseInt($("nPer").value, 10); if (!(n >= 1)) n = S.nPer; S.nPer = Math.min(10, n);
+  S.brk = { label: $("brkLabel").value.trim() || "বিরতি", after: Math.max(0, Math.min(S.nPer - 1, parseInt($("brkAfter").value, 10) || 0)), s: $("brkS").value, e: $("brkE").value };
+  S.classes = lines($("classes").value); S.teachers = lines($("teachers").value); S.subjects = lines($("subjects").value);
+  save();
+}
+["title", "year", "eff", "brkLabel", "brkAfter", "brkS", "brkE", "classes", "teachers", "subjects"].forEach((id) => $(id).addEventListener("input", readSetup));
+$("nPer").addEventListener("change", () => { readSetup(); drawTimes(); });
+$("days").addEventListener("change", () => {
+  S.days = [...$("days").querySelectorAll("input:checked")].map((x) => +x.dataset.d); save();
+});
+$("times").addEventListener("input", (e) => {
+  const i = e.target.dataset.ti; if (i == null) return;
+  S.times[i] = S.times[i] || ["", ""]; S.times[i][+e.target.dataset.k] = e.target.value; save();
+});
+
+/* ---------- editor ---------- */
+function drawEdClass() {
+  const cur = $("edCls").value;
+  $("edCls").innerHTML = S.classes.length ? S.classes.map((c) => `<option>${esc(c)}</option>`).join("") : "<option value=''>— আগে সেটআপে শ্রেণি দিন —</option>";
+  if (S.classes.includes(cur)) $("edCls").value = cur;
+}
+function conflicts() {
+  const m = {}, bad = new Set(), list = [];
+  S.classes.forEach((c) => activeDays().forEach((d) => { for (let p = 0; p < S.nPer; p++) {
+    const t = cell(c, d, p).t; if (!t) continue;
+    const k = t + "|" + d + "|" + p; (m[k] = m[k] || []).push(c);
+  } }));
+  Object.keys(m).forEach((k) => { if (m[k].length > 1) {
+    const [t, d, p] = k.split("|"); m[k].forEach((c) => bad.add(ck(c, d, p)));
+    list.push(`${t} — ${DAYS[d]}, ${ORD[p]} পিরিয়ড: ${m[k].join(", ")}`);
+  } });
+  return { bad, list };
+}
+function drawEd() {
+  const c = $("edCls").value, dl = '<datalist id="subjList">' + S.subjects.map((s) => `<option value="${esc(s)}">`).join("") + "</datalist>";
+  if (!c) { $("ed").innerHTML = '<div class="empty">সেটআপ ট্যাবে শ্রেণির নাম লিখুন।</div>'; $("conf").textContent = ""; return; }
+  const dys = activeDays(), cf = conflicts();
+  let h = dl + "<table><thead><tr><th>বার</th>";
+  for (let p = 0; p < S.nPer; p++) {
+    h += `<th>${ORD[p]}<small>${range(...(S.times[p] || []))}</small></th>`;
+    if (S.brk.after === p + 1) h += `<th>${esc(S.brk.label)}</th>`;
+  }
+  h += "</tr></thead><tbody>";
+  dys.forEach((d) => {
+    h += `<tr><td class="dn">${DAYS[d]}</td>`;
+    for (let p = 0; p < S.nPer; p++) {
+      const x = cell(c, d, p), bad = cf.bad.has(ck(c, d, p));
+      h += `<td class="cell${bad ? " bad" : ""}"><input list="subjList" data-d="${d}" data-p="${p}" data-f="s" placeholder="বিষয়" value="${esc(x.s)}">` +
+        `<select data-d="${d}" data-p="${p}" data-f="t"><option value="">— শিক্ষক —</option>${S.teachers.map((t) => `<option${t === x.t ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></td>`;
+      if (S.brk.after === p + 1) h += '<td class="brk">—</td>';
+    }
+    h += "</tr>";
+  });
+  $("ed").innerHTML = h + "</tbody></table>";
+  $("conf").innerHTML = cf.list.length ? "⚠️ শিক্ষকের সময় মিলছে না:<br>" + cf.list.map(esc).join("<br>") : "";
+}
+$("ed").addEventListener("change", (e) => {
+  const t = e.target, f = t.dataset.f; if (!f) return;
+  const k = ck($("edCls").value, t.dataset.d, t.dataset.p), x = S.cells[k] || { s: "", t: "" };
+  x[f] = t.value.trim(); if (!x.s && !x.t) delete S.cells[k]; else S.cells[k] = x;
+  save(); drawEd();
+});
+$("edCls").addEventListener("change", drawEd);
+$("clrCls").onclick = () => {
+  const c = $("edCls").value; if (!c || !confirm(c + " শ্রেণির পুরো রুটিন মুছে ফেলবেন?")) return;
+  Object.keys(S.cells).forEach((k) => { if (k.startsWith(c + "|")) delete S.cells[k]; });
+  save(); drawEd();
+};
+
+/* ---------- print view ---------- */
+function drawTargets() {
+  const mode = $("vMode").value, list = mode === "class" ? S.classes : S.teachers, cur = $("vTarget").value;
+  $("vTarget").innerHTML = (list.length > 1 ? '<option value="__all">সব (আলাদা পৃষ্ঠা)</option>' : "") + list.map((x) => `<option>${esc(x)}</option>`).join("");
+  if (cur && [...$("vTarget").options].some((o) => o.value === cur)) $("vTarget").value = cur;
+}
+function headHTML(metaL, metaR) {
+  return `<div class="head"><div class="sch">কাশিয়ানী জি.সি.পাইলট উচ্চ বিদ্যালয়</div><div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div><div class="rule"></div>` +
+    `<div class="pill">${esc(S.title || "সাপ্তাহিক ক্লাস রুটিন")}${S.year ? " — " + esc(bn(S.year)) : ""}</div></div>` +
+    `<div class="meta"><span>${metaL}</span><span>${metaR}</span></div>`;
+}
+function tableHTML(getCell) {
+  const dys = activeDays(); let h = '<table class="r"><thead><tr><th style="width:25mm">বার</th>';
+  for (let p = 0; p < S.nPer; p++) {
+    h += `<th>${ORD[p]} পিরিয়ড<small>${range(...(S.times[p] || []))}</small></th>`;
+    if (S.brk.after === p + 1) h += `<th class="bk">${esc(S.brk.label)}</th>`;
+  }
+  h += "</tr></thead><tbody>";
+  dys.forEach((d, i) => {
+    h += `<tr><td class="dn">${DAYS[d]}</td>`;
+    for (let p = 0; p < S.nPer; p++) {
+      h += getCell(d, p);
+      if (S.brk.after === p + 1) h += i === 0 ? `<td class="bk" rowspan="${dys.length}"><span>${esc(S.brk.label)}${S.brk.s ? "<br><small>" + range(S.brk.s, S.brk.e) + "</small>" : ""}</span></td>` : "";
+    }
+    h += "</tr>";
+  });
+  return h + "</tbody></table>";
+}
+function classSheet(c) {
+  const body = tableHTML((d, p) => { const x = cell(c, d, p); return `<td>${x.s ? `<b>${esc(x.s)}</b>` : ""}${x.t ? `<i>${esc(x.t)}</i>` : ""}</td>`; });
+  return `<div class="sheet">${headHTML("শ্রেণি : <b>" + esc(c) + "</b>", S.eff ? "কার্যকর : <b>" + esc(S.eff) + "</b>" : "")}${body}<div class="sign"><div>রুটিন প্রণেতা</div><div>প্রধান শিক্ষক</div></div></div>`;
+}
+function teacherSheet(t) {
+  let total = 0;
+  const body = tableHTML((d, p) => {
+    const hits = S.classes.filter((c) => cell(c, d, p).t === t);
+    if (hits.length) total++;
+    return `<td class="${hits.length > 1 ? "cf" : ""}">${hits.map((c) => `<b>${esc(c)}</b><i>${esc(cell(c, d, p).s)}</i>`).join("")}</td>`;
+  });
+  return `<div class="sheet">${headHTML("শিক্ষক : <b>" + esc(t) + "</b>", "সাপ্তাহিক মোট পিরিয়ড : <b>" + bn(total) + "</b>")}${body}<div class="sign"><div>শিক্ষকের স্বাক্ষর</div><div>প্রধান শিক্ষক</div></div></div>`;
+}
+function drawView() {
+  const mode = $("vMode").value, tg = $("vTarget").value, list = mode === "class" ? S.classes : S.teachers;
+  if (!list.length) { $("stage").innerHTML = '<div class="empty">সেটআপ ট্যাবে ' + (mode === "class" ? "শ্রেণি" : "শিক্ষক") + "-এর তালিকা দিন।</div>"; return; }
+  const items = tg === "__all" || !tg ? list : [tg];
+  $("stage").innerHTML = items.map(mode === "class" ? classSheet : teacherSheet).join("");
+}
+$("vMode").addEventListener("change", () => { drawTargets(); drawView(); });
+$("vTarget").addEventListener("change", drawView);
+$("printBtn").onclick = () => window.print();
+
+/* ---------- tabs ---------- */
+function show(t) {
+  ["setup", "edit", "view"].forEach((x) => { $("p-" + x).hidden = x !== t; });
+  [...$("tabs").children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t));
+  if (t === "edit") { drawEdClass(); drawEd(); }
+  if (t === "view") { drawTargets(); drawView(); }
+  window.scrollTo(0, 0);
+}
+$("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.t); });
+$("toEdit").onclick = () => show("edit");
+
+/* ---------- backup ---------- */
+$("bkDown").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
+  a.download = "routine-backup.json"; document.body.appendChild(a); a.click(); a.remove();
+};
+$("bkUp").onclick = () => $("bkFile").click();
+$("bkFile").addEventListener("change", () => {
+  const f = $("bkFile").files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const x = JSON.parse(r.result); if (!x || typeof x.cells !== "object") throw 0;
+      if (!confirm("বর্তমান রুটিনের তথ্য বদলে এই ব্যাকআপ বসানো হবে। চালিয়ে যাবেন?")) return;
+      S = Object.assign(defaults(), x); save(); loadSetup(); alert("ব্যাকআপ লোড হয়েছে।");
+    } catch (e) { alert("ফাইলটি সঠিক ব্যাকআপ নয়।"); }
+  };
+  r.readAsText(f); $("bkFile").value = "";
+});
+
+loadSetup();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="qpDoc"><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>প্রশ্নপত্র তৈরি</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FB;--surface:#fff;--ink:#0F1B3D;--mut:#64708F;--line:#E3E8F3;--brand:#2F5BFF;--nv:#16336B;--lb:#DCE8FA;--warn:#B54708;--warnbg:#FEF0C7;--ok:#067647;--okbg:#D1FADF}
+@media (prefers-color-scheme:dark){:root{--bg:#0A1022;--surface:#121A33;--ink:#EEF2FF;--mut:#97A3C4;--line:#222D4F;--warnbg:#4A3A12;--warn:#FDB022;--okbg:#0F3D2A;--ok:#6CE9A6}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#0F1B3D;color:#fff}
+.top h1{margin:0;font-size:17px}
+.top a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:10px}
+.layout{display:grid;grid-template-columns:430px 1fr;gap:18px;max-width:1300px;margin:0 auto;padding:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start}
+.panel h2{margin:0 0 6px;font-size:15px}
+.panel h3{margin:18px 0 0;font-size:13px;color:var(--nv)}
+label{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:4px}
+textarea{resize:vertical;min-height:60px;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hint{font-size:12.5px;color:var(--mut);margin:4px 0 0}
+.tot{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.tot.ok{background:var(--okbg);color:var(--ok)}
+.tot.no{background:var(--warnbg);color:var(--warn)}
+.sc{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:var(--bg)}
+.sc>.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc>.sh b{font-size:13.5px;color:var(--nv)}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;background:var(--surface)}
+.q .qh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.opts input{margin:0}
+.cqp{display:grid;grid-template-columns:22px 1fr 56px;gap:6px;align-items:center;margin-top:6px}
+.cqp span{font-weight:700;color:var(--nv)}
+.cqp input{margin:0}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2F5BFF,#7A5CFF)}
+button.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:600}
+button.sm{padding:5px 10px;font-size:12.5px;border-radius:9px}
+button.x{background:transparent;color:#D92D20;border:1px solid var(--line);padding:3px 9px;font-size:12px;border-radius:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns .grow{flex:1}
+.stage{overflow-x:auto}
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#000;padding:14mm 15mm;box-shadow:0 8px 30px rgba(15,27,61,.15);font-family:'Noto Serif Bengali',serif;font-size:11.5pt;line-height:1.6;border:2.4pt solid var(--nv);outline:1.2pt solid var(--nv);outline-offset:-3.4mm}
+.head{text-align:center;margin-bottom:2mm}
+.head .sch{font-size:19pt;font-weight:800;line-height:1.3;color:var(--nv)}
+.head .adr{font-size:11pt}
+.head .exam{font-size:13.5pt;font-weight:800;margin-top:1mm}
+.head .rule{height:1.4pt;background:var(--nv);margin:1.5mm 0 2mm}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:.5mm 8mm;margin:2mm 0;font-weight:700}
+.info div:nth-child(even){text-align:right}
+.info b{color:var(--nv)}
+.gen{border:.8pt solid var(--nv);border-radius:1.5mm;padding:1.5mm 3mm;margin:2mm 0;font-size:10.5pt;white-space:pre-wrap}
+.gen b{color:var(--nv)}
+.secv{margin-top:4mm}
+.secv .st{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;background:var(--lb);color:var(--nv);font-weight:800;padding:.6mm 3mm;border-radius:1.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid;page-break-after:avoid}
+.secv .sn{font-size:10.5pt;margin:1mm 0 0;white-space:pre-wrap;break-after:avoid;page-break-after:avoid}
+.qv{margin-top:2.2mm;break-inside:avoid;page-break-inside:avoid}
+.qv .ql{display:flex;gap:2mm;align-items:baseline}
+.qv .qn{flex:none;min-width:6mm;font-weight:700}
+.qv .qt{flex:1;white-space:pre-wrap;word-break:break-word}
+.qv .qm{flex:none;font-weight:700}
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin:.5mm 0 0 8mm}
+.ov div{white-space:pre-wrap;word-break:break-word}
+.cqv{margin:.8mm 0 0 8mm}
+.cqv .pt{display:flex;gap:2mm;align-items:baseline}
+.cqv .pt span:first-child{flex:none;min-width:5mm;font-weight:700}
+.cqv .pt span:nth-child(2){flex:1;white-space:pre-wrap;word-break:break-word}
+.cqv .pt span:last-child{flex:none;font-weight:700}
+.stem{white-space:pre-wrap;word-break:break-word;margin:.5mm 0 .5mm 8mm}
+.empty{color:#888;font-style:italic}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+@page{size:A4;margin:14mm}
+@media print{
+  body{background:#fff}
+  .top,.panel,.no-print{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .stage{overflow:visible}
+  .sheet{box-shadow:none;margin:0;width:auto;min-height:0;padding:0;border:0;outline:0}
+}
+</style>
+</head>
+<body>
+<div class="top no-print"><h1>📄 প্রশ্নপত্র তৈরি</h1><a href="?">🏠 Hub</a></div>
+<div class="layout">
+  <div class="panel">
+    <h2>পরীক্ষার তথ্য</h2>
+    <label>পরীক্ষার নাম<input id="exam" placeholder="যেমন: অর্ধবার্ষিক পরীক্ষা — ২০২৬"></label>
+    <div class="row">
+      <label>শ্রেণি<input id="cls" placeholder="যেমন: সপ্তম"></label>
+      <label>বিষয়<input id="subj" placeholder="যেমন: গণিত"></label>
+    </div>
+    <div class="row">
+      <label>পূর্ণমান<input id="full" type="number" min="0" step="any" placeholder="যেমন: ১০০"></label>
+      <label>তারিখ (ঐচ্ছিক)<input id="date" type="date"></label>
+    </div>
+    <div class="row">
+      <label>সময় — ঘণ্টা<input id="th" type="number" min="0" max="12" placeholder="২"></label>
+      <label>সময় — মিনিট<input id="tm" type="number" min="0" max="59" placeholder="৩০"></label>
+    </div>
+    <label>সাধারণ নির্দেশনা (ঐচ্ছিক)<textarea id="gen" placeholder="যেমন: ডানপাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক।"></textarea></label>
+    <div class="tot no" id="tot"></div>
+
+    <h3>টেমপ্লেট থেকে শুরু করুন</h3>
+    <div class="btns" style="margin-top:6px">
+      <button type="button" class="sec sm" data-tpl="mcqcq">বহুনির্বাচনি + সৃজনশীল</button>
+      <button type="button" class="sec sm" data-tpl="short">সংক্ষিপ্ত + রচনামূলক</button>
+      <button type="button" class="sec sm" data-tpl="blank">ফাঁকা</button>
+    </div>
+    <p class="hint">টেমপ্লেট বাছলে বর্তমান বিভাগগুলো বদলে যাবে (পরীক্ষার তথ্য ঠিক থাকবে)।</p>
+
+    <h3>বিভাগ ও প্রশ্ন</h3>
+    <div id="secs"></div>
+    <div class="btns"><button type="button" class="sec" id="addSec">＋ নতুন বিভাগ</button></div>
+
+    <div class="btns" style="margin-top:18px">
+      <button type="button" class="grow" id="printBtn">🖨️ প্রিন্ট / PDF</button>
+      <button type="button" class="sec" id="newBtn">নতুন প্রশ্নপত্র</button>
+    </div>
+    <div class="btns">
+      <button type="button" class="sec sm" id="bkDown">⬇️ ব্যাকআপ (JSON)</button>
+      <button type="button" class="sec sm" id="bkUp">⬆️ ব্যাকআপ লোড</button>
+      <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint">লেখা এই ডিভাইসের ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে।</p>
+  </div>
+
+  <div class="stage"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const BN = "০১২৩৪৫৬৭৮৯", MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const bn = (s) => String(s).replace(/[0-9]/g, (d) => BN[d]);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const fmt = (n) => bn(Math.round(n * 100) / 100);
+function bdate(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? bn(m[3]) + " " + MONTHS[+m[2] - 1] + " " + bn(m[1]) : ""; }
+const KEY = "qp_v1", LET = ["ক", "খ", "গ", "ঘ"];
+const TYPES = { mcq: "বহুনির্বাচনি (৪ অপশন)", cq: "সৃজনশীল (ক-খ-গ-ঘ)", text: "সাধারণ প্রশ্ন (লিখে উত্তর)" };
+
+const newQ = (type, marks) => type === "mcq" ? { type, text: "", opts: ["", "", "", ""], marks: marks == null ? 1 : marks }
+  : type === "cq" ? { type, text: "", parts: [["", 1], ["", 2], ["", 3], ["", 4]], marks: 10 }
+  : { type: "text", text: "", marks: marks == null ? 2 : marks };
+const newSec = (title, note, qt, att) => ({ title, note, attempt: att || "", qs: [newQ(qt)], qt });
+
+const TPL = {
+  mcqcq: () => [newSec("ক-বিভাগ: বহুনির্বাচনি প্রশ্ন", "সকল প্রশ্নের উত্তর দাও।", "mcq"), newSec("খ-বিভাগ: সৃজনশীল প্রশ্ন", "যেকোনো ৭টি প্রশ্নের উত্তর দাও।", "cq", 7)],
+  short: () => [newSec("ক-বিভাগ: সংক্ষিপ্ত প্রশ্ন", "সকল প্রশ্নের উত্তর দাও।", "text"), newSec("খ-বিভাগ: রচনামূলক প্রশ্ন", "যেকোনো ৩টি প্রশ্নের উত্তর দাও।", "text", 3)],
+  blank: () => [newSec("", "", "text")]
+};
+const blankState = () => ({ exam: "", cls: "", subj: "", full: "", date: "", th: "", tm: "", gen: "", secs: TPL.mcqcq() });
+let S = blankState();
+try { const x = JSON.parse(localStorage.getItem(KEY) || "null"); if (x && Array.isArray(x.secs)) S = Object.assign(blankState(), x); } catch (e) {}
+try { if (!S.cls && !S.exam) S.exam = ""; } catch (e) {}
+let t;
+function save() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); }
+
+/* ---------- marks ---------- */
+function secTotal(sc) {
+  const m = sc.qs.map((q) => q.type === "cq" ? q.parts.reduce((a, p) => a + num(p[1]), 0) : num(q.marks)).sort((a, b) => b - a);
+  const n = parseInt(sc.attempt, 10);
+  return (n > 0 ? m.slice(0, n) : m).reduce((a, b) => a + b, 0);
+}
+const grand = () => S.secs.reduce((a, sc) => a + secTotal(sc), 0);
+
+/* ---------- form ---------- */
+const HEAD = ["exam", "cls", "subj", "full", "date", "th", "tm", "gen"];
+function loadHead() { HEAD.forEach((f) => { $(f).value = S[f] || ""; }); }
+HEAD.forEach((f) => $(f).addEventListener("input", () => { S[f] = $(f).value; save(); renderPaper(); updTot(); }));
+
+function qEditor(q, si, qi) {
+  let body = `<textarea data-k="text" placeholder="${q.type === "cq" ? "উদ্দীপক লিখুন" : "প্রশ্ন লিখুন"}">${esc(q.text)}</textarea>`;
+  if (q.type === "mcq") body += `<div class="opts">${q.opts.map((o, i) => `<input data-k="opt" data-i="${i}" placeholder="${LET[i]}) অপশন" value="${esc(o)}">`).join("")}</div>`;
+  if (q.type === "cq") body += q.parts.map((p, i) => `<div class="cqp"><span>${LET[i]}</span><input data-k="part" data-i="${i}" placeholder="প্রশ্ন (${LET[i]})" value="${esc(p[0])}"><input data-k="pm" data-i="${i}" type="number" min="0" step="any" value="${esc(p[1])}" title="নম্বর"></div>`).join("");
+  return `<div class="q" data-s="${si}" data-q="${qi}"><div class="qh"><span>প্রশ্ন ${bn(qi + 1)}</span><span>${q.type !== "cq" ? `নম্বর <input data-k="marks" type="number" min="0" step="any" value="${esc(q.marks)}" style="width:64px;display:inline-block;padding:3px 6px;margin:0 6px">` : ""}<button type="button" class="x" data-a="delq">মুছুন</button></span></div>${body}</div>`;
+}
+function drawSecs() {
+  $("secs").innerHTML = S.secs.map((sc, si) => `<div class="sc" data-s="${si}">
+    <div class="sh"><b>বিভাগ ${bn(si + 1)}</b><span style="display:flex;gap:6px"><button type="button" class="x" data-a="up" ${si ? "" : "disabled"}>↑</button><button type="button" class="x" data-a="dn" ${si < S.secs.length - 1 ? "" : "disabled"}>↓</button><button type="button" class="x" data-a="dels">মুছুন</button></span></div>
+    <label>বিভাগের শিরোনাম<input data-k="title" value="${esc(sc.title)}" placeholder="যেমন: ক-বিভাগ: বহুনির্বাচনি প্রশ্ন"></label>
+    <label>নির্দেশনা<input data-k="note" value="${esc(sc.note)}" placeholder="যেমন: সকল প্রশ্নের উত্তর দাও।"></label>
+    <label>কয়টি প্রশ্নের উত্তর দিতে হবে (সব হলে ফাঁকা রাখুন)<input data-k="attempt" type="number" min="1" value="${esc(sc.attempt)}"></label>
+    <div id="qs${si}">${sc.qs.map((q, qi) => qEditor(q, si, qi)).join("")}</div>
+    <div class="btns"><select data-k="addtype" style="width:auto;margin:0">${Object.keys(TYPES).map((k) => `<option value="${k}"${k === sc.qt ? " selected" : ""}>${TYPES[k]}</option>`).join("")}</select><button type="button" class="sec sm" data-a="addq">＋ প্রশ্ন যোগ</button></div>
+  </div>`).join("");
+}
+$("secs").addEventListener("input", (e) => {
+  const el = e.target, k = el.dataset.k; if (!k || k === "addtype") return;
+  const sEl = el.closest(".sc"); if (!sEl) return; const sc = S.secs[+sEl.dataset.s], qEl = el.closest(".q");
+  if (!qEl) { sc[k] = el.value; }
+  else {
+    const q = sc.qs[+qEl.dataset.q], i = +el.dataset.i;
+    if (k === "text") q.text = el.value; else if (k === "opt") q.opts[i] = el.value; else if (k === "part") q.parts[i][0] = el.value;
+    else if (k === "pm") q.parts[i][1] = el.value; else if (k === "marks") q.marks = el.value;
+  }
+  save(); renderPaper(); updTot();
+});
+$("secs").addEventListener("change", (e) => { if (e.target.dataset.k === "addtype") { const sc = S.secs[+e.target.closest(".sc").dataset.s]; sc.qt = e.target.value; save(); } });
+$("secs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const si = +b.closest(".sc").dataset.s, sc = S.secs[si], a = b.dataset.a;
+  if (a === "addq") sc.qs.push(newQ(b.parentNode.querySelector("select").value));
+  else if (a === "delq") { sc.qs.splice(+b.closest(".q").dataset.q, 1); }
+  else if (a === "dels") { if (!confirm("এই বিভাগের সব প্রশ্ন মুছে যাবে। নিশ্চিত?")) return; S.secs.splice(si, 1); }
+  else if (a === "up" && si > 0) [S.secs[si - 1], S.secs[si]] = [S.secs[si], S.secs[si - 1]];
+  else if (a === "dn" && si < S.secs.length - 1) [S.secs[si + 1], S.secs[si]] = [S.secs[si], S.secs[si + 1]];
+  save(); drawSecs(); renderPaper(); updTot();
+});
+$("addSec").onclick = () => { S.secs.push(newSec("", "", "text")); save(); drawSecs(); renderPaper(); updTot(); };
+document.querySelectorAll("[data-tpl]").forEach((b) => b.addEventListener("click", () => {
+  if (!confirm("বর্তমান বিভাগ ও প্রশ্ন মুছে টেমপ্লেট বসানো হবে। চালিয়ে যাবেন?")) return;
+  S.secs = TPL[b.dataset.tpl](); save(); drawSecs(); renderPaper(); updTot();
+}));
+
+function updTot() {
+  const g = grand(), f = num(S.full), el = $("tot");
+  if (!f) { el.className = "tot no"; el.textContent = "প্রশ্নের মোট নম্বর: " + fmt(g) + " (পূর্ণমান বসান)"; return; }
+  const ok = Math.abs(g - f) < 0.001;
+  el.className = "tot " + (ok ? "ok" : "no");
+  el.textContent = ok ? "✔ মোট নম্বর মিলেছে: " + fmt(g) + " / " + fmt(f) : "⚠ প্রশ্নের মোট নম্বর " + fmt(g) + ", পূর্ণমান " + fmt(f) + " — মিলছে না";
+}
+
+/* ---------- paper ---------- */
+function qView(q, n) {
+  const mk = (v) => (num(v) ? `<span class="qm">${fmt(num(v))}</span>` : "");
+  const txt = q.text.trim() ? esc(q.text) : '<span class="empty">(প্রশ্ন লিখুন)</span>';
+  if (q.type === "cq") {
+    return `<div class="qv"><div class="ql"><span class="qn">${bn(n)}।</span><span class="qt">${q.text.trim() ? esc(q.text) : '<span class="empty">(উদ্দীপক লিখুন)</span>'}</span></div>` +
+      `<div class="cqv">${q.parts.map((p, i) => `<div class="pt"><span>${LET[i]}।</span><span>${p[0].trim() ? esc(p[0]) : '<span class="empty">…</span>'}</span><span>${fmt(num(p[1]))}</span></div>`).join("")}</div></div>`;
+  }
+  let h = `<div class="qv"><div class="ql"><span class="qn">${bn(n)}।</span><span class="qt">${txt}</span>${mk(q.marks)}</div>`;
+  if (q.type === "mcq") h += `<div class="ov">${q.opts.map((o, i) => `<div>${LET[i]}) ${o.trim() ? esc(o) : "…"}</div>`).join("")}</div>`;
+  return h + "</div>";
+}
+function renderPaper() {
+  const tm = [S.th && +S.th ? bn(+S.th) + " ঘণ্টা" : "", S.tm && +S.tm ? bn(+S.tm) + " মিনিট" : ""].filter(Boolean).join(" ");
+  const info = [["বিষয়", S.subj], ["শ্রেণি", S.cls], ["সময়", tm], ["পূর্ণমান", num(S.full) ? fmt(num(S.full)) : ""]];
+  if (S.date) info.push(["তারিখ", bdate(S.date)]);
+  let h = `<div class="head"><div class="sch">কাশিয়ানী জি.সি.পাইলট উচ্চ বিদ্যালয়</div><div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div>` +
+    (S.exam.trim() ? `<div class="exam">${esc(S.exam)}</div>` : "") + `<div class="rule"></div></div>` +
+    `<div class="info">${info.map((x) => `<div><b>${x[0]} :</b> ${esc(x[1])}</div>`).join("")}</div>`;
+  if (S.gen.trim()) h += `<div class="gen"><b>নির্দেশনা :</b> ${esc(S.gen)}</div>`;
+  S.secs.forEach((sc) => {
+    const n = parseInt(sc.attempt, 10), tot = secTotal(sc);
+    h += `<div class="secv">${sc.title.trim() || tot ? `<div class="st"><span>${esc(sc.title)}</span><span>${tot ? "মান — " + fmt(tot) : ""}</span></div>` : ""}` +
+      (sc.note.trim() ? `<div class="sn">${esc(sc.note)}</div>` : "") + sc.qs.map((q, i) => qView(q, i + 1)).join("") + "</div>";
+  });
+  $("sheet").innerHTML = h;
+}
+
+/* ---------- actions ---------- */
+$("printBtn").onclick = () => window.print();
+$("newBtn").onclick = () => {
+  if (!confirm("সব মুছে নতুন প্রশ্নপত্র শুরু করবেন? (ব্যাকআপ না নিলে ফেরত পাওয়া যাবে না)")) return;
+  S = blankState(); save(); loadHead(); drawSecs(); renderPaper(); updTot();
+};
+$("bkDown").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
+  a.download = "question-paper-backup.json"; document.body.appendChild(a); a.click(); a.remove();
+};
+$("bkUp").onclick = () => $("bkFile").click();
+$("bkFile").addEventListener("change", () => {
+  const f = $("bkFile").files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const x = JSON.parse(r.result); if (!x || !Array.isArray(x.secs)) throw 0;
+      if (!confirm("বর্তমান প্রশ্নপত্র বদলে এই ব্যাকআপ বসানো হবে। চালিয়ে যাবেন?")) return;
+      S = Object.assign(blankState(), x); save(); loadHead(); drawSecs(); renderPaper(); updTot();
+    } catch (e) { alert("ফাইলটি সঠিক ব্যাকআপ নয়।"); }
+  };
+  r.readAsText(f); $("bkFile").value = "";
+});
+
+loadHead(); drawSecs(); renderPaper(); updTot();
+<\/script>
+</body>
+</html>
+</script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search);
   var v=q.get("v");var mark=v==="marksheet"||q.has("token");
-  var src=document.getElementById(v==="certificate"?"certDoc":v==="lesson"?"lessonDoc":v==="attendance"?"attDoc":v==="absent"?"absDoc":mark?"markDoc":"hubDoc").textContent.split("<\\/script").join("</script");
+  var src=document.getElementById(v==="certificate"?"certDoc":v==="lesson"?"lessonDoc":v==="attendance"?"attDoc":v==="absent"?"absDoc":v==="routine"?"rtnDoc":v==="question"?"qpDoc":mark?"markDoc":"hubDoc").textContent.split("<\\/script").join("</script");
   document.open();document.write(src);document.close();
 })();
 </script>
