@@ -127,21 +127,21 @@ footer{padding:0 0 30px;color:var(--mut);font-size:12.5px;text-align:center}
 // feature:true makes a tile wide · omit url to show a "Soon" tile · c: icon background colour
 const LINK_SITE = "https://link-kashianigcpilothighschool.vercel.app";
 const SERVICES = [
-  { cat: "Academics", icon: "📝", c: "#E7EDFF", name: "Marksheet", g1: "#2F5BFF", g2: "#7A5CFF", desc: "Enter subject-wise marks, see GPA instantly, then print or save as PDF.", url: "?v=marksheet", tag: "Teachers", feature: true },
-  { cat: "Academics", icon: "🏆", c: "#FFF1D6", name: "Results", g1: "#F5A524", g2: "#F5703D", desc: "Published exam results.", tag: "Soon" },
+  { cat: "Academics", icon: "📝", c: "#E7EDFF", name: "Marksheet", g1: "#2F5BFF", g2: "#7A5CFF", desc: "Enter subject-wise marks, see GPA instantly, then print or save as PDF.", url: "?v=marksheet", tag: "Only SubjectTeacher", feature: true },
+  { cat: "Academics", icon: "🏆", c: "#FFF1D6", name: "Result Desk", g1: "#F5A524", g2: "#F5703D", desc: "Class teachers prepare, review and finalize exam results here.", url: "https://link-kashianigcpilothighschool.vercel.app/search?q=admin&oq=&gs_lcrp=EgZjaHJvbWUqCQgFECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyEggCECMYJxjqAhjwBRieBhiiBzIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyCQgFECMYJxjqAjIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQozMzI0NzFqMGo3&sourceid=chrome&source=chrome.ob&ie=UTF-8&sid=1FNypjI4kZV1qS8gQ4a72ILMSpnywLFekggV", tag: "Only ClassTeacher" },
   { cat: "Academics", icon: "🗓️", c: "#E3F6EC", name: "Attendance Sheet", g1: "#10B981", g2: "#34D3A0", desc: "Monthly attendance by class; tap to mark, then print or save as PDF.", url: "?v=attendance", tag: "Teachers" },
   { cat: "Academics", icon: "🚫", c: "#FBE7E2", name: "অনুপস্থিত শিক্ষার্থী", g1: "#EF4444", g2: "#FB923C", desc: "শ্রেণি অনুযায়ী শিক্ষার্থীর তালিকা থেকে কে কত দিন অনুপস্থিত তা লিখুন, তারপর প্রিন্ট বা PDF করুন।", url: "?v=absent", tag: "Teachers" },
-  { cat: "Staff", icon: "🌴", c: "#FFE6E0", name: "Casual leave", g1: "#FF5C5C", g2: "#FF8E53", desc: "Apply for leave and check its status.", url: LINK_SITE + "/casual_leave", tag: "Staff" },
-  { cat: "Staff", icon: "📝", c: "#E3F6EC", name: "পাঠ পরিকল্পনা", g1: "#E64980", g2: "#B94BDB", desc: "পাঠ পরিকল্পনা লিখে প্রিন্ট বা PDF করুন।", url: "?v=lesson", tag: "Staff" },
-  { cat: "Staff", icon: "📜", c: "#FFF1D6", name: "প্রত্যয়নপত্র", g1: "#F59F00", g2: "#FFCB3D", desc: "শিক্ষকের প্রত্যয়নপত্র তৈরি করে প্রিন্ট বা PDF করুন।", url: "?v=certificate", tag: "Staff" },
-  { cat: "Staff", icon: "🔗", c: "#EDE6FF", name: "All school links", g1: "#7950F2", g2: "#5C8DFA", desc: "Every service on the school Link site.", url: LINK_SITE + "/", tag: "Link site" },
+  { cat: "Teacher", icon: "🌴", c: "#FFE6E0", name: "Casual leave", g1: "#FF5C5C", g2: "#FF8E53", desc: "Apply for leave and check its status.", url: LINK_SITE + "/casual_leave", tag: "Teacher" },
+  { cat: "Teacher", icon: "📝", c: "#E3F6EC", name: "পাঠ পরিকল্পনা", g1: "#E64980", g2: "#B94BDB", desc: "পাঠ পরিকল্পনা লিখে প্রিন্ট বা PDF করুন।", url: "?v=lesson", tag: "Teacher" },
+  { cat: "Teacher", icon: "📜", c: "#FFF1D6", name: "প্রত্যয়নপত্র", g1: "#F59F00", g2: "#FFCB3D", desc: "শিক্ষকের প্রত্যয়নপত্র তৈরি করে প্রিন্ট বা PDF করুন।", url: "?v=certificate", tag: "Teacher" },
+  { cat: "Teacher", icon: "🔗", c: "#EDE6FF", name: "All school links", g1: "#7950F2", g2: "#5C8DFA", desc: "Every service on the school Link site.", url: LINK_SITE + "/", tag: "Link site" },
   { cat: "Notices", icon: "📢", c: "#DFF3FA", name: "Notices", g1: "#0EA5C4", g2: "#22D3EE", desc: "School announcements and circulars.", tag: "Soon" }
 ];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cats = ["All", ...new Set(SERVICES.map((s) => s.cat))];
-const CAT_G = { Academics: ["#4F7CFF", "#7A5CFF"], Staff: ["#FF9F5B", "#FF5E8A"], Notices: ["#22C1D6", "#3E8BFF"] };
+const CAT_G = { Academics: ["#4F7CFF", "#7A5CFF"], Teacher: ["#FF9F5B", "#FF5E8A"], Notices: ["#22C1D6", "#3E8BFF"] };
 let cat = "All", first = true;
 
 // greeting + clock
