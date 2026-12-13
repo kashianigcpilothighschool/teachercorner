@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kashiani G.C. Pilot High School</title></head>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>কাশিয়ানী জি.সি. পাইলট উচ্চ বিদ্যালয়</title></head>
 <body>
 <!-- One file: opens the Hub by default, the Marksheet at ./?v=marksheet -->
 <script type="text/plain" id="hubDoc"><!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F1B3D">
-<title>শিক্ষক কর্ণার — Kashiani G.C. Pilot High School</title>
+<title>শিক্ষক কর্ণার — কাশিয়ানী জি.সি. পাইলট উচ্চ বিদ্যালয়</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -32,8 +32,20 @@ body{font-family:'Plus Jakarta Sans','Noto Sans Bengali',system-ui,sans-serif;ba
 .logo{flex:none;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--gold),#FF8A5B);box-shadow:0 6px 18px rgba(242,181,68,.35)}
 .brand b{display:block;font-weight:800;font-size:clamp(21px,4.6vw,32px);line-height:1.2;letter-spacing:-.02em}
 .brand small{display:block;color:#AAB6DA;font-size:clamp(13px,2.4vw,15px)}
-.clock{position:absolute;top:0;right:0;text-align:right;font-size:12.5px;color:#AAB6DA;white-space:nowrap}
-.clock b{display:block;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.clock{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;max-width:100%;padding:14px 24px 17px;border-radius:22px;color:#C9D3F2;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(6,12,40,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.ck-main{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.ck-p{align-self:center;font-size:12px;font-weight:700;color:#0F1B3D;background:var(--gold);padding:2px 10px;border-radius:999px}
+.ck-t{font-size:clamp(34px,9vw,44px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,#BFD0FF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ck-s{font-size:15px;font-weight:600;color:#AAB6DA;min-width:2.4ch;font-variant-numeric:tabular-nums}
+.ck-d{display:flex;flex-direction:column;gap:2px;text-align:left;font-size:13.5px;line-height:1.5;padding-left:22px;border-left:1px solid rgba(255,255,255,.2)}
+.ck-d b{color:#fff;font-weight:700;font-size:14.5px}
+.ck-d span{white-space:nowrap}
+.ck-d .hj{color:var(--gold)}
+.ck-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.1)}
+.ck-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4F7CFF,#B05CFF,var(--gold));transition:width 1s linear}
+@media (prefers-reduced-motion:reduce){.ck-bar i{transition:none}}
+/* বড় পর্দায় ঘড়ি স্কুলের নামের পাশে (ডানে); ছোট পর্দায় নামের নিচে মাঝখানে */
+@media (min-width:900px){.bar{flex-direction:row;justify-content:space-between;align-items:center;gap:28px;text-align:left}.brand{justify-content:flex-start;text-align:left}.clock{flex:none;flex-direction:column;align-items:flex-end;gap:8px;min-width:240px;padding:13px 20px 17px}.ck-d{border-left:0;padding-left:0;align-items:flex-end;text-align:right}.ck-t{font-size:36px}}
 h1{text-align:center;margin:26px 0 4px;font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
 .sub{margin:0 auto;color:#B9C4E6;max-width:46ch;text-align:center}
 .search{position:relative;margin:24px auto 0;max-width:560px}
@@ -94,7 +106,17 @@ a.tile:hover .arrow{background:linear-gradient(135deg,var(--g1),var(--g2));color
 .tile.soon::after{display:none}
 .tile.soon .badge{background:transparent;color:var(--mut)}
 @media (prefers-color-scheme:dark){.tile .badge,.tile .arrow{color:color-mix(in srgb,var(--g1) 65%,#fff)}.tile.wide .badge,.tile.wide .arrow{color:#fff}.tile::after{opacity:.14}}
-.group{margin:24px 4px 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.group{display:flex;align-items:center;gap:10px;margin:26px 4px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+.group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.group em{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+/* মূল কার্ড (মার্কশিট): দুই কলাম জুড়ে, আড়াআড়ি সাজানো */
+.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:20px}
+.tile.wide .ic{width:64px;height:64px;font-size:30px;border-radius:21px}
+.tile.wide .tx{flex:1;min-width:0}
+.tile.wide .tx b{font-size:21px}
+.tile.wide .tx span{-webkit-line-clamp:4;font-size:14px}
+.tile.wide .meta{margin-top:0;flex-direction:column;align-items:flex-end;gap:12px}
+@media (max-width:520px){.tile.wide{flex-direction:column;align-items:stretch;gap:14px}.tile.wide .meta{flex-direction:row;align-items:center;gap:0}.tile.wide .tx b{font-size:19px}}
 .empty{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--mut);background:var(--surface);border:1px dashed var(--line);border-radius:22px}
 footer{padding:0 0 30px;color:var(--mut);font-size:12.5px;text-align:center}
 
@@ -103,57 +125,111 @@ footer{padding:0 0 30px;color:var(--mut);font-size:12.5px;text-align:center}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}.tile{min-height:0}.clock{display:none}.hero{border-radius:0 0 24px 24px}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}.tile{min-height:0}.clock{padding:12px 16px 15px;gap:8px 16px;border-radius:18px}.ck-d{border-left:0;padding-left:0;align-items:center;text-align:center}.hero{border-radius:0 0 24px 24px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="bar">
-    <div class="brand"><div class="logo">🎓</div><div><b>Kashiani G.C. Pilot High School</b><small>Kashiani, Gopalganj</small></div></div>
-    <div class="clock" aria-hidden="true"><b id="time"></b><span id="date"></span></div>
+    <div class="brand"><div class="logo">🎓</div><div><b>কাশিয়ানী জি.সি. পাইলট উচ্চ বিদ্যালয়</b><small>কাশিয়ানী, গোপালগঞ্জ</small></div></div>
+    <div class="clock" id="clock" role="group" aria-label="বর্তমান সময় ও তারিখ">
+      <div class="ck-main"><span class="ck-p" id="per"></span><span class="ck-t" id="time"></span><span class="ck-s" id="sec"></span></div>
+      <div class="ck-d"><b id="date"></b><span id="bnd"></span><span class="hj" id="hjd"></span></div>
+      <div class="ck-bar" aria-hidden="true"><i id="bar"></i></div>
+    </div>
   </div>
   <h1>শিক্ষক কর্ণার</h1>
   <p class="sub">শুধু শিক্ষকদের জন্য। প্রয়োজনীয় সব সার্ভিস এক জায়গায় — একটি বেছে নিন।</p>
 </div></header>
 
 <main class="wrap">
-  <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+  <div class="pills" id="pills" role="group" aria-label="বিভাগ অনুযায়ী ফিল্টার"></div>
   <div id="out"></div>
 </main>
-<footer class="wrap">Add a service by adding one line to the SERVICES list at the bottom of this file.</footer>
+<footer class="wrap">নতুন সার্ভিস যোগ করতে এই ফাইলের নিচের SERVICES তালিকায় একটি লাইন যোগ করুন।</footer>
 
 <script>
 // ===== Edit this list to add / change services =====
 // feature:true makes a tile wide · omit url to show a "Soon" tile · c: icon background colour
 const LINK_SITE = "https://link-kashianigcpilothighschool.vercel.app";
 const SERVICES = [
-  { cat: "Academics", icon: "📝", c: "#E7EDFF", name: "Marksheet", g1: "#2F5BFF", g2: "#7A5CFF", desc: "Enter subject-wise marks, see GPA instantly, then print or save as PDF.", url: "?v=marksheet", tag: "Only SubjectTeacher", feature: true },
-  { cat: "Academics", icon: "🏆", c: "#FFF1D6", name: "Result Desk", g1: "#F5A524", g2: "#F5703D", desc: "Class teachers prepare, review and finalize exam results here.", url: "https://link-kashianigcpilothighschool.vercel.app/search?q=admin&oq=&gs_lcrp=EgZjaHJvbWUqCQgFECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyEggCECMYJxjqAhjwBRieBhiiBzIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyCQgFECMYJxjqAjIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQozMzI0NzFqMGo3&sourceid=chrome&source=chrome.ob&ie=UTF-8&sid=1FNypjI4kZV1qS8gQ4a72ILMSpnywLFekggV", tag: "Only ClassTeacher" },
-  { cat: "Academics", icon: "🗓️", c: "#E3F6EC", name: "Attendance Sheet", g1: "#10B981", g2: "#34D3A0", desc: "Monthly attendance by class; tap to mark, then print or save as PDF.", url: "?v=attendance", tag: "Teachers" },
-  { cat: "Academics", icon: "🚫", c: "#FBE7E2", name: "Absent Students", g1: "#EF4444", g2: "#FB923C", desc: "Record how many days each student was absent, class by class, then print or save as PDF.", url: "?v=absent", tag: "Teachers" },
-  { cat: "Academics", icon: "🕘", c: "#DFF3FA", name: "Class Routine", g1: "#0EA5E9", g2: "#6366F1", desc: "Build class-wise and teacher-wise weekly routines, then print or save as PDF.", url: "?v=routine", tag: "Teachers" },
-  { cat: "Academics", icon: "📄", c: "#EDE6FF", name: "Question Paper", g1: "#8B5CF6", g2: "#EC4899", desc: "Set questions, marks and time in a template, then print or save as PDF.", url: "?v=question", tag: "Teachers" },
-  { cat: "Teacher", icon: "🌴", c: "#FFE6E0", name: "Casual leave", g1: "#FF5C5C", g2: "#FF8E53", desc: "Apply for leave and check its status.", url: LINK_SITE + "/casual_leave", tag: "Teacher" },
-  { cat: "Teacher", icon: "📝", c: "#E3F6EC", name: "Lesson Plan", g1: "#E64980", g2: "#B94BDB", desc: "Write a lesson plan, then print or save as PDF.", url: "?v=lesson", tag: "Teacher" },
-  { cat: "Teacher", icon: "📜", c: "#FFF1D6", name: "Certificate", g1: "#F59F00", g2: "#FFCB3D", desc: "Create a teacher's certificate, then print or save as PDF.", url: "?v=certificate", tag: "Teacher" },
-  { cat: "Teacher", icon: "🔗", c: "#EDE6FF", name: "All school links", g1: "#7950F2", g2: "#5C8DFA", desc: "Every service on the school Link site.", url: LINK_SITE + "/", tag: "Link site" }
+  { cat: "Academics", icon: "📝", c: "#E7EDFF", name: "মার্কশিট", g1: "#2F5BFF", g2: "#7A5CFF", desc: "বিষয়ভিত্তিক নম্বর বসান, সঙ্গে সঙ্গে GPA দেখুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=marksheet", tag: "শুধু বিষয় শিক্ষক", feature: true },
+  { cat: "Academics", icon: "🏆", c: "#FFF1D6", name: "রেজাল্ট ডেস্ক", g1: "#F5A524", g2: "#F5703D", desc: "শ্রেণি শিক্ষকরা এখানে পরীক্ষার ফলাফল তৈরি, যাচাই ও চূড়ান্ত করেন।", url: "https://link-kashianigcpilothighschool.vercel.app/search?q=admin&oq=&gs_lcrp=EgZjaHJvbWUqCQgFECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyEggCECMYJxjqAhjwBRieBhiiBzIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyCQgFECMYJxjqAjIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQozMzI0NzFqMGo3&sourceid=chrome&source=chrome.ob&ie=UTF-8&sid=1FNypjI4kZV1qS8gQ4a72ILMSpnywLFekggV", tag: "শুধু শ্রেণি শিক্ষক" },
+  { cat: "Academics", icon: "🗓️", c: "#E3F6EC", name: "হাজিরা শিট", g1: "#10B981", g2: "#34D3A0", desc: "শ্রেণি অনুযায়ী মাসিক হাজিরা; ট্যাপ করে চিহ্নিত করুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=attendance", tag: "শিক্ষকগণ" },
+  { cat: "Academics", icon: "🚫", c: "#FBE7E2", name: "অনুপস্থিত শিক্ষার্থী", g1: "#EF4444", g2: "#FB923C", desc: "শ্রেণি অনুযায়ী প্রতিটি শিক্ষার্থী কত দিন অনুপস্থিত ছিল তা লিখুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=absent", tag: "শিক্ষকগণ" },
+  { cat: "Academics", icon: "🕘", c: "#DFF3FA", name: "ক্লাস রুটিন", g1: "#0EA5E9", g2: "#6366F1", desc: "শ্রেণি ও শিক্ষক অনুযায়ী সাপ্তাহিক রুটিন তৈরি করুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=routine", tag: "শিক্ষকগণ" },
+  { cat: "Academics", icon: "📄", c: "#EDE6FF", name: "প্রশ্নপত্র", g1: "#8B5CF6", g2: "#EC4899", desc: "টেমপ্লেটে প্রশ্ন, নম্বর ও সময় ঠিক করুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=question", tag: "শিক্ষকগণ" },
+  { cat: "Teacher", icon: "🌴", c: "#FFE6E0", name: "নৈমিত্তিক ছুটি", g1: "#FF5C5C", g2: "#FF8E53", desc: "ছুটির আবেদন করুন এবং তার অবস্থা দেখুন।", url: LINK_SITE + "/casual_leave", tag: "শিক্ষক" },
+  { cat: "Teacher", icon: "📝", c: "#E3F6EC", name: "পাঠ পরিকল্পনা", g1: "#E64980", g2: "#B94BDB", desc: "পাঠ পরিকল্পনা লিখুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=lesson", tag: "শিক্ষক" },
+  { cat: "Teacher", icon: "📜", c: "#FFF1D6", name: "প্রত্যয়নপত্র", g1: "#F59F00", g2: "#FFCB3D", desc: "শিক্ষকের প্রত্যয়নপত্র তৈরি করুন, তারপর প্রিন্ট করুন বা PDF করে রাখুন।", url: "?v=certificate", tag: "শিক্ষক" },
+  { cat: "Teacher", icon: "🔗", c: "#EDE6FF", name: "সব স্কুল লিংক", g1: "#7950F2", g2: "#5C8DFA", desc: "স্কুলের Link সাইটের সব সার্ভিস।", url: LINK_SITE + "/", tag: "Link সাইট" }
 ];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cats = ["All", ...new Set(SERVICES.map((s) => s.cat))];
+const CAT_BN = { All: "সব", Academics: "একাডেমিক", Teacher: "শিক্ষক" }, cbn = (c) => CAT_BN[c] || c;
 const CAT_G = { Academics: ["#4F7CFF", "#7A5CFF"], Teacher: ["#FF9F5B", "#FF5E8A"], Notices: ["#22C1D6", "#3E8BFF"] };
 let cat = "All", first = true;
 
-// greeting + clock
-function tick() {
-  const d = new Date();
-  $("time").textContent = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  $("date").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+// ===== বাংলা (বাংলাদেশের সংশোধিত বঙ্গাব্দ) ও আরবি (হিজরি) তারিখ =====
+const BN_D = (v) => String(v).replace(/\d/g, (x) => "০১২৩৪৫৬৭৮৯"[x]);
+const BN_DAYS = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+const GR_MON = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+const RITU = ["গ্রীষ্মকাল", "বর্ষাকাল", "শরৎকাল", "হেমন্তকাল", "শীতকাল", "বসন্তকাল"];   // দুই বাংলা মাসে এক ঋতু (বৈশাখ–জ্যৈষ্ঠ = গ্রীষ্ম …)
+const BN_MON = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+const HJ_MON = ["মুহররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি", "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান", "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ"];
+// প্রতি মাসে জাতীয় চাঁদ দেখা কমিটির ঘোষণার পর নতুন মাসের ১ তারিখ এখানে এক লাইন যোগ করুন: ["YYYY-MM-DD", হিজরি সাল, মাসের নম্বর (১=মুহররম … ৭=রজব)]
+// তালিকায় না থাকলে সৌদি (Umm al-Qura) হিসাব থেকে ১ দিন বাদ দিয়ে ধরা হয়, যা কখনো ১ দিন ভুল হতে পারে।
+const HIJRI_STARTS = [
+  ["2026-12-11", 1448, 7]   // রজব ১৪৪৮ — বাংলাদেশে শুক্রবার ১১ ডিসেম্বর ২০২৬ থেকে শুরু
+];
+const HIJRI_ADJUST = -1;
+function bnDate(d) {
+  const y = d.getFullYear(); let st, by;
+  if (d >= new Date(y, 3, 14)) { st = new Date(y, 3, 14); by = y - 593; } else { st = new Date(y - 1, 3, 14); by = y - 594; }
+  const days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - st) / 864e5), fy = st.getFullYear() + 1;
+  const leap = (fy % 4 === 0 && fy % 100 !== 0) || fy % 400 === 0;
+  const ml = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, leap ? 31 : 30, 30]; let m = 0, r = days;
+  while (r >= ml[m]) { r -= ml[m]; m++; }
+  return { d: r + 1, m, y: by };
 }
-tick(); setInterval(tick, 30000);
+function hijriDate(d) {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  for (let i = HIJRI_STARTS.length - 1; i >= 0; i--) {
+    const [ds, y, m] = HIJRI_STARTS[i], diff = Math.round((t - new Date(ds + "T00:00:00")) / 864e5);
+    if (diff >= 0 && diff < 29) return { d: diff + 1, m: m - 1, y };
+  }
+  const a = new Date(t.getFullYear(), t.getMonth(), t.getDate() + HIJRI_ADJUST), p = {};
+  new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(a).forEach((x) => (p[x.type] = x.value));
+  return { d: +p.day, m: +p.month - 1, y: +p.year };
+}
+function calText(d) {
+  const b = bnDate(d), h = hijriDate(d);
+  return { gr: BN_DAYS[d.getDay()] + ", " + BN_D(d.getDate()) + " " + GR_MON[d.getMonth()] + " " + BN_D(d.getFullYear()),
+           bn: BN_D(b.d) + " " + BN_MON[b.m] + " " + BN_D(b.y) + " বঙ্গাব্দ, " + RITU[Math.floor(b.m / 2)],
+           hj: BN_D(h.d) + " " + HJ_MON[h.m] + " " + BN_D(h.y) + " হিজরি" };
+}
 
-$("pills").innerHTML = cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === "All"}">${esc(c)}</button>`).join("");
+// ঘড়ি: প্রতি সেকেন্ডে সময়; তারিখ বদলালে তবেই তারিখ নতুন করে হিসাব
+let lastDay = "";
+function tick() {
+  if (document.hidden) return;
+  const d = new Date(), h = d.getHours(), two = (n) => String(n).padStart(2, "0");
+  $("per").textContent = h < 4 ? "রাত" : h < 6 ? "ভোর" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 17 ? "বিকাল" : h < 19 ? "সন্ধ্যা" : "রাত";
+  $("time").textContent = BN_D(two(h % 12 || 12) + ":" + two(d.getMinutes()));
+  $("sec").textContent = ":" + BN_D(two(d.getSeconds()));
+  $("bar").style.width = ((d.getSeconds() + 1) / 60 * 100) + "%";
+  const key = d.toDateString();
+  if (key !== lastDay) {
+    lastDay = key; const c = calText(d);
+    $("date").textContent = c.gr; $("bnd").textContent = c.bn; $("hjd").textContent = c.hj;
+  }
+}
+tick(); setInterval(tick, 1000);
+document.addEventListener("visibilitychange", tick);
+
+$("pills").innerHTML = cats.map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === "All"}">${esc(cbn(c))}</button>`).join("");
 $("pills").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   cat = b.dataset.c; [...$("pills").children].forEach((x) => x.setAttribute("aria-pressed", x === b)); draw();
@@ -163,7 +239,7 @@ const ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 function tile(s) {
   const body = `<span class="ic" aria-hidden="true">${s.icon}</span>
     <span class="tx"><b>${esc(s.name)}</b><span>${esc(s.desc)}</span></span>
-    <span class="meta"><span class="badge">${esc(s.tag || s.cat)}</span>${s.url ? `<span class="arrow" aria-hidden="true">${ARROW}</span>` : ""}</span>`;
+    <span class="meta"><span class="badge">${esc(s.tag || cbn(s.cat))}</span>${s.url ? `<span class="arrow" aria-hidden="true">${ARROW}</span>` : ""}</span>`;
   const cls = "tile" + (s.feature && s.url ? " wide" : "") + (s.url ? "" : " soon");
   const g = CAT_G[s.cat] || CAT_G.Academics, st = `--g1:${s.g1 || g[0]};--g2:${s.g2 || g[1]}`;
   return s.url ? `<a class="${cls}" style="${st}" href="${esc(s.url)}">${body}</a>` : `<div class="${cls}" style="${st}" aria-disabled="true">${body}</div>`;
@@ -172,12 +248,25 @@ function draw() {
   const q = "";
   const hit = SERVICES.filter((s) => (cat === "All" || s.cat === cat) && (!q || (s.name + " " + s.desc + " " + s.cat + " " + (s.tag || "")).toLowerCase().includes(q)));
   const g = (items) => `<div class="grid${first ? " in" : ""}">${items.map(tile).join("")}</div>`;
-  if (!hit.length) { $("out").innerHTML = '<div class="grid"><div class="empty"><b>No matching service</b><br>Clear the search or choose another category.</div></div>'; return; }
+  if (!hit.length) { $("out").innerHTML = '<div class="grid"><div class="empty"><b>কোনো সার্ভিস পাওয়া যায়নি</b><br>অন্য বিভাগ বেছে নিন।</div></div>'; return; }
   $("out").innerHTML = cat === "All" && !q
-    ? [...new Set(hit.map((s) => s.cat))].map((c) => `<div class="group">${esc(c)}</div>${g(hit.filter((s) => s.cat === c))}`).join("")
+    ? [...new Set(hit.map((s) => s.cat))].map((c) => `<div class="group">${esc(cbn(c))}<em>${BN_D(hit.filter((s) => s.cat === c).length)}</em></div>${g(hit.filter((s) => s.cat === c))}`).join("")
     : g(hit);
   first = false;
+  fillRows();
 }
+// শেষ সারিতে একা পড়া কার্ড ফাঁকা জায়গা জুড়ে বসবে, যাতে সারি সবসময় ভরা দেখায়
+function fillRows() {
+  document.querySelectorAll(".grid").forEach((g) => {
+    const tiles = [...g.querySelectorAll(".tile")]; if (!tiles.length) return;
+    tiles.forEach((t) => (t.style.gridColumn = ""));
+    const n = getComputedStyle(g).gridTemplateColumns.split(" ").length; if (n < 2) return;
+    const w = (t) => (t.classList.contains("wide") ? Math.min(2, n) : 1);
+    const used = tiles.reduce((a, t) => a + w(t), 0), r = used % n;
+    if (r) { const last = tiles[tiles.length - 1]; last.style.gridColumn = "span " + (w(last) + n - r); }
+  });
+}
+let rsT; window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(fillRows, 120); });
 draw();
 <\/script>
 </body>
@@ -362,6 +451,8 @@ tbody tr.ap{background:#F1F8F4}
 tbody tr.dirty td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 tbody tr.ap td:first-child{box-shadow:inset 4px 0 0 var(--sage)}
 td.nm{font-size:12px;font-weight:600;letter-spacing:.2px}
+td.nm input.nmi{width:100%;box-sizing:border-box;font:inherit;text-transform:none;padding:3px 5px;border:1px solid #9DB2FF;border-radius:6px;background:#F5F8FF;color:inherit}
+td.nm input.nmi.bad{border-color:#d33;background:#fff0f0}
 td.tot{font-weight:700;background:rgba(31,45,80,.04)}
 td.gr{font-weight:700}
 td.f{background:#FBE7E2}
@@ -1320,6 +1411,7 @@ function render(k, exam, year) {
   const _gm = String((CTX && CTX.class_key) || $("secSel").value).match(/^(9|10)_(SCI|HUM|BUS)_/);
   const divText = _gm ? GRP_BN[_gm[2]] : DEFAULT_REMARK;   // Class 9/10: show group
   const pad = (v) => (v !== "" && /^\d$/.test(v) ? "0" + v : v);
+  students.forEach((s) => { s._n0 = s.name; });
   students.forEach((s, i) => {
     h += `<tr data-id="${esc(s.id)}" class="${s._st === "approved" ? "ap" : ""}${s._st ? " lk" : ""}"><td class="sn">${String(i + 1).padStart(2, "0")}</td><td class="num">${esc(String(s.roll).padStart(3, "0"))}</td><td class="nm">${esc(s.name)}</td><td class="dv">${esc(divText)}</td>` +
       fields.map((f) => `<td><input type="text" inputmode="decimal" data-mx="${cfg[f + "_max"]}" placeholder="/${cfg[f + "_max"]}" data-f="${f}" value="${esc(pad(orig[s.id][f]))}"${s._st ? " disabled" : ""}></td>`).join("") +
@@ -1332,6 +1424,8 @@ function render(k, exam, year) {
 
 function upd(tr) {
   const id = tr.dataset.id; let tot = 0, any = false, bad = false, chg = false;
+  const ni = tr.querySelector("input[data-n]"), s0 = stuOf(tr);   // নামের ঘর খোলা থাকলে যাচাই ও পরিবর্তন ধরা
+  if (ni && s0) { const nv = ni.value.trim(); ni.classList.toggle("bad", nv === ""); if (nv !== "" && nv !== s0._n0) chg = true; }
   tr.querySelectorAll("input[data-f]").forEach((el) => {
     const v = el.value.trim(), n = Number(v), mx = Number(el.dataset.mx), o = orig[id][el.dataset.f];
     const inv = v !== "" && (isNaN(n) || n < 0 || n > mx);
@@ -1387,6 +1481,7 @@ $("tbl").addEventListener("input", (e) => {
     const nv = e.target.value.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^\d.]/g, "");
     if (nv !== e.target.value) e.target.value = nv;
   }
+  if (e.target.matches("input[data-n]")) { upd(tr); summary(); return; }   // নাম লেখার সময় অটো-সেভ নয়; ঘর ছাড়লে সেভ হবে
   upd(tr); summary(); schedSave();
   const el = e.target;
   if (!el.matches("input[data-f]") || (e.inputType && e.inputType.startsWith("delete"))) return;
@@ -1408,8 +1503,14 @@ $("q").oninput = () => {
 
 // ===== সংরক্ষিত সারি লক; ডানের চেক বক্সে টিক দিলে এডিট =====
 const stuOf = (tr) => students.find((x) => String(x.id) === tr.dataset.id);
+function nameCell(tr, edit) {
+  const s = stuOf(tr), td = tr.querySelector("td.nm"); if (!s || !td) return;
+  if (edit) { if (!td.querySelector("input")) td.innerHTML = `<input class="nmi" data-n type="text" maxlength="120" value="${esc(s.name)}" title="শিক্ষার্থীর নাম">`; }
+  else td.textContent = s.name;
+}
 function lockRow(tr) {
   const s = stuOf(tr); if (!s || !s._st) return;
+  nameCell(tr, false);
   tr.classList.add("lk"); tr.classList.remove("editing");
   const cb = tr.querySelector("td.ed input"); if (cb) cb.checked = false;
   tr.querySelectorAll("input[data-f]").forEach((el) => (el.disabled = true));
@@ -1417,6 +1518,7 @@ function lockRow(tr) {
 function unlockRow(tr) {
   tr.classList.remove("lk"); tr.classList.add("editing");
   tr.querySelectorAll("input[data-f]").forEach((el) => (el.disabled = false));
+  nameCell(tr, true);
   const f = tr.querySelector("input[data-f]"); if (f) { f.focus(); f.select(); }
 }
 $("tbl").addEventListener("change", (e) => {
@@ -1427,8 +1529,19 @@ $("tbl").addEventListener("change", (e) => {
     unlockRow(tr);
   } else {   // টিক তুলে নিলে পরিবর্তন বাতিল, আগের নম্বর ফিরবে
     tr.querySelectorAll("input[data-f]").forEach((el) => { const o = orig[s.id][el.dataset.f]; el.value = o !== "" && /^\d$/.test(o) ? "0" + o : o; });
+    s.name = s._n0; nameCell(tr, false);
     upd(tr); lockRow(tr); summary();
   }
+});
+// নামের ঘর ছেড়ে গেলে সেভ; Enter চাপলে নম্বরের ঘরে যাবে
+$("tbl").addEventListener("change", (e) => {
+  if (!e.target.matches("input[data-n]")) return;
+  const tr = e.target.closest("tr[data-id]"); if (!tr) return;
+  upd(tr); summary(); schedSave();
+});
+$("tbl").addEventListener("keydown", (e) => {
+  if (!e.target.matches("input[data-n]") || e.key !== "Enter") return;
+  e.preventDefault(); const n = e.target.closest("tr").querySelector("input[data-f]:not(:disabled)"); if (n) { n.focus(); n.select(); } else e.target.blur();
 });
 // সেভ হয়ে যাওয়া সারি থেকে কার্সার সরে গেলে আবার লক
 $("tbl").addEventListener("focusout", () => setTimeout(() => {
@@ -1450,15 +1563,16 @@ async function flush(manual) {
   for (const tr of $("tbl").tBodies[0].rows) {
     if (!tr.classList.contains("dirty") || tr.querySelector("input.bad")) continue;
     const s = students.find((x) => String(x.id) === tr.dataset.id);
-    const row = { student_id: s.id, roll: s.roll, name: s.name }, vals = {}; let any = false;
+    const ni = tr.querySelector("input[data-n]"), nm = ni ? ni.value.trim() : s.name;
+    const row = { student_id: s.id, roll: s.roll, name: nm }, vals = {}; let any = false;
     tr.querySelectorAll("input[data-f]").forEach((el) => { const v = el.value.trim(); row[el.dataset.f] = v === "" ? null : Number(v); vals[el.dataset.f] = v; if (v !== "") any = true; });
-    if (any || s._st) { rows.push(row); sent.push({ s, tr, vals }); }
+    if (any || s._st) { rows.push(row); sent.push({ s, tr, vals, nm }); }
   }
   if (!rows.length) { if (manual === true) setStat("✔ All saved", "ok"); return; }
   saving = true; setStat("⏳ Saving…");
   try {
     for (let i = 0; i < rows.length; i += 200) await api("pmSave", TOKEN, CTX, rows.slice(i, i + 200));
-    sent.forEach(({ s, tr, vals }) => { Object.assign(orig[s.id], vals); s._st = "pending"; tr.classList.remove("ap"); upd(tr); tr.classList.remove("editing"); if (!tr.contains(document.activeElement)) lockRow(tr); });
+    sent.forEach(({ s, tr, vals, nm }) => { s.name = nm; s._n0 = nm; const tdn = tr.querySelector("td.nm"); if (tdn && !tdn.querySelector("input")) tdn.textContent = nm; Object.assign(orig[s.id], vals); s._st = "pending"; tr.classList.remove("ap"); upd(tr); tr.classList.remove("editing"); if (!tr.contains(document.activeElement)) lockRow(tr); });
     setStat("✔ Saved (awaiting approval) " + new Date().toLocaleTimeString("en-GB"), "ok");
   } catch (e) { setStat("❌ Not saved: " + e.message, "err"); }
   finally { saving = false; summary(); }
