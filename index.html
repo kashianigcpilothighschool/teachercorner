@@ -805,6 +805,15 @@ tr.editing td input[data-f]{background:#FFF4D6}
     </form>
   </div>
 
+  <div class="card noprint" id="promoBox" style="display:none">
+    <b>🎓 প্রোমোশন → e-Attendance</b>
+    <p style="font-size:13px">result সিস্টেমে promote_students চালানোর পর ব্যবহার করুন। আগে "দেখুন", তারপর "পাঠান"।</p>
+    <label>যে বছরের বার্ষিক ফল <input id="promoYear" type="number" style="width:110px"></label>
+    <button class="b alt" type="button" id="promoCheck">দেখুন</button>
+    <button class="b ok" type="button" id="promoSend" disabled>পাঠান</button>
+    <div id="promoOut" style="font-size:13px;max-height:320px;overflow:auto;margin-top:8px"></div>
+  </div>
+
   <div class="card noprint" id="filters" style="display:none">
     <div class="sec"><i>1</i>Select class, exam and subject</div>
     <div class="grid">
@@ -954,11 +963,40 @@ async function enter() {
     try { history.replaceState(null, "", location.pathname + "?v=marksheet"); } catch (e) {}
     $("loginBox").style.display = "none"; $("outBtn").style.display = "";
     await init();
+    promoBox();
   } catch (e) {
     if (/SESSION_EXPIRED|session|সেশন/i.test(e.message)) { sessionStorage.removeItem("app_token"); TOKEN = ""; return showLogin("Session expired. Please log in again."); }
     msg("❌ " + e.message, false);
   }
 }
+// ===== প্রোমোশন → e-Attendance (শুধু অ্যাডমিন) =====
+async function promoRun(apply) {
+  const year = Number($("promoYear").value);
+  if (apply && !confirm("শিক্ষার্থীদের " + (year + 1) + " সালে পাঠাবেন?")) return;
+  $("promoCheck").disabled = $("promoSend").disabled = true;
+  $("promoOut").textContent = "অপেক্ষা করুন…";
+  try {
+    const r = await api("pmSendPromoted", TOKEN, year, apply);
+    let h = apply ? "<p><b>✅ " + r.sent + " জন পাঠানো হয়েছে।</b></p>"
+                  : "<p><b>পাঠানো যাবে: " + r.ready + " জন · আগেই আছে: " + r.already + " · সমস্যা: " + r.problems.length + "</b></p>";
+    h += r.problems.map((x) => "<div style='color:#b00020'>⚠ " + esc(x) + "</div>").join("");
+    if (!apply && r.list.length)
+      h += "<table><tr><th>e-Attendance-এর নাম</th><th>result-এর নাম</th><th>আগে</th><th>নতুন</th></tr>" +
+        r.list.map((x) => "<tr><td>" + [x.name, x.result_name, x.from, x.to].map(esc).join("</td><td>") + "</td></tr>").join("") + "</table>";
+    $("promoOut").innerHTML = h;
+    $("promoSend").disabled = apply || r.problems.length > 0 || !r.ready;
+  } catch (e) { $("promoOut").textContent = "❌ " + e.message; }
+  finally { $("promoCheck").disabled = false; }
+}
+async function promoBox() {
+  try { if (!(await api("pmRole", TOKEN)).admin) return; } catch (e) { return; }
+  $("promoBox").style.display = "block";
+  $("promoYear").value = new Date().getFullYear();
+  $("promoYear").oninput = () => { $("promoSend").disabled = true; };
+  $("promoCheck").onclick = () => promoRun(false);
+  $("promoSend").onclick = () => promoRun(true);
+}
+
 async function logout() {
   try { if (TOKEN) await api("logout", TOKEN); } catch (e) {}
   sessionStorage.removeItem("app_token"); TOKEN = ""; location.href = location.pathname + "?v=marksheet";
@@ -1303,7 +1341,14 @@ function upd(tr) {
     el.classList.toggle("chg", c); if (c) chg = true;
   });
   const full = fields.reduce((a, f) => a + Number(cfg[f + "_max"]), 0);
-  const total = any && !bad ? Math.round(tot * 100) / 100 : null, g = grade(total, full);
+  const total = any && !bad ? Math.round(tot * 100) / 100 : null;
+  // ফলাফল সিস্টেমের মতোই: কোনো ঘর ফাঁকা থাকলে গ্রেড নয়; ৯ম–১০ম-এর এক পত্রের বিষয়ে CQ, MCQ, Practical-এ আলাদা পাস
+  const vals = [...tr.querySelectorAll("input[data-f]")];
+  const complete = vals.every((el) => el.value.trim() !== "");
+  const onePaper = subjects.filter((s) => s.result_subject === cfg.result_subject).length === 1;
+  const partFail = /^(9|10)_/.test(CTX.class_key) && onePaper &&
+    vals.some((el) => Number(el.value) < Math.round(33 * Number(el.dataset.mx) / 100));
+  const g = !complete || total === null ? { gp: "", gr: "" } : partFail ? { gp: "0.00", gr: "F" } : grade(total, full);
   tr.querySelector(".tot").textContent = total === null ? "" : total;
   tr.querySelector(".gp").textContent = g.gp;
   const gr = tr.querySelector(".gr"); gr.textContent = g.gr; gr.classList.toggle("f", g.gr === "F");
@@ -1451,16 +1496,17 @@ function fillCover(){
   g("cvTeacher").textContent = tx("hTeacher"); g("cvMobile").textContent = tx("hMobile");
   const ym = tx("hTitle").match(/\d{4}/); g("cvYear").textContent = ym ? ym[0] : "";
   g("cvTotEx").textContent = rows.length;
-  let app = 0, pass = 0, hm = null, hg = null;
+  let app = 0, pass = 0, fail = 0, hm = null, hg = null;
   rows.forEach((tr) => {
     const t = tr.querySelector(".tot").textContent.trim(); if (t === "") return;
     app++; const gr = tr.querySelector(".gr").textContent.trim();
     if (gr && gr !== "F") pass++;
+    if (gr === "F") fail++;
     const n = Number(t), p = parseFloat(tr.querySelector(".gp").textContent);
     if (!isNaN(n) && (hm === null || n > hm)) hm = n;
     if (!isNaN(p) && (hg === null || p > hg)) hg = p;
   });
-  g("cvSTot").textContent = rows.length; g("cvSApp").textContent = app; g("cvSPass").textContent = pass; g("cvSFail").textContent = app - pass;
+  g("cvSTot").textContent = rows.length; g("cvSApp").textContent = app; g("cvSPass").textContent = pass; g("cvSFail").textContent = fail;
   g("cvSPct").textContent = app ? (Math.round(pass / app * 10000) / 100) + "%" : "";
   g("cvSHm").textContent = hm === null ? "" : hm; g("cvSHg").textContent = hg === null ? "" : hg.toFixed(2);
   const sl = document.getElementById("subLine");
