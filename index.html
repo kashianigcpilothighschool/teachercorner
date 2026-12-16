@@ -126,6 +126,9 @@ footer{padding:0 0 30px;color:var(--mut);font-size:12.5px;text-align:center}
 
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.tile.wide{grid-column:auto}.tile{min-height:0}.clock{padding:12px 16px 15px;gap:8px 16px;border-radius:18px}.ck-d{border-left:0;padding-left:0;align-items:center;text-align:center}.hero{border-radius:0 0 24px 24px}}
+/* সব কার্ড একই মাপ */
+.grid{grid-auto-rows:260px}
+.grid .tile{min-height:0;height:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -240,7 +243,7 @@ function tile(s) {
   const body = `<span class="ic" aria-hidden="true">${s.icon}</span>
     <span class="tx"><b>${esc(s.name)}</b><span>${esc(s.desc)}</span></span>
     <span class="meta"><span class="badge">${esc(s.tag || cbn(s.cat))}</span>${s.url ? `<span class="arrow" aria-hidden="true">${ARROW}</span>` : ""}</span>`;
-  const cls = "tile" + (s.feature && s.url ? " wide" : "") + (s.url ? "" : " soon");
+  const cls = "tile" + (s.url ? "" : " soon");
   const g = CAT_G[s.cat] || CAT_G.Academics, st = `--g1:${s.g1 || g[0]};--g2:${s.g2 || g[1]}`;
   return s.url ? `<a class="${cls}" style="${st}" href="${esc(s.url)}">${body}</a>` : `<div class="${cls}" style="${st}" aria-disabled="true">${body}</div>`;
 }
@@ -262,6 +265,7 @@ function fillRows() {
     tiles.forEach((t) => (t.style.gridColumn = ""));
     const n = getComputedStyle(g).gridTemplateColumns.split(" ").length; if (n < 2) return;
     const w = (t) => (t.classList.contains("wide") ? Math.min(2, n) : 1);
+    return;   // সব কার্ড সমান মাপের থাকবে
     const used = tiles.reduce((a, t) => a + w(t), 0), r = used % n;
     if (r) { const last = tiles[tiles.length - 1]; last.style.gridColumn = "span " + (w(last) + n - r); }
   });
@@ -835,6 +839,14 @@ tr.editing td input[data-f]{background:#FFF4D6}
   th.ed,td.ed,col.ed{display:none!important}
   td input:disabled{background:transparent!important;-webkit-text-fill-color:#000}
 }
+.addst{margin:12px 0}
+.addst [hidden]{display:none!important}
+#addForm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#addForm input{padding:9px 10px;border:1px solid #C9CFDD;border-radius:8px;font:inherit}
+#addRoll{width:90px}
+#addName{flex:1;min-width:180px}
+#addMsg{color:#B3261E}
+@media print{.addst{display:none!important}}
 </style>
 </head>
 <body>
@@ -844,16 +856,36 @@ tr.editing td input[data-f]{background:#FFF4D6}
 <div class="wrap">
   <div id="msg"></div>
 
+  <style>
+#loginBox.card{max-width:440px!important;margin:28px auto!important;padding:0 26px 24px;background:#fff;color:#1c2433;border:1px solid #D5DAE3;border-top:5px solid #14284B;border-radius:12px;box-shadow:0 10px 30px rgba(20,40,75,.12);overflow:hidden}
+#loginBox .oh{margin:0 -26px 20px;padding:20px 20px 14px;text-align:center;background:#F5F7FB;border-bottom:2px solid #B8923A}
+#loginBox .oh i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:#14284B;box-shadow:0 0 0 3px #fff,0 0 0 5px #B8923A;font-style:normal;font-size:28px}
+#loginBox .oh b{display:block;font:700 19px/1.4 'Noto Serif Bengali',serif;color:#14284B}
+#loginBox .oh small{display:block;font-size:13px;color:#5A6478}
+#loginBox .oh span{display:block;margin-top:8px;font-size:14px;font-weight:600;color:#14284B}
+#loginBox h2{color:#14284B}
+#loginBox label{display:block;margin:12px 0 5px;font-size:13px;font-weight:600;color:#33405A}
+#loginBox label.rem{display:flex;gap:8px;align-items:center;font-weight:400}
+#loginBox input:not([type=checkbox]):not([type=hidden]){width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #BCC4D3;border-radius:7px;background:#fff;color:#1c2433;font-size:15px}
+#loginBox .otpbox input{padding:6px 0;text-align:center;min-width:0}
+#loginBox input:focus{outline:none;border-color:#14284B;box-shadow:0 0 0 3px rgba(20,40,75,.15)}
+#loginBox .btns .b{width:100%;min-height:44px;margin-top:12px;border:1px solid #14284B;border-radius:7px;background:#14284B;color:#fff;font-size:15px;font-weight:600}
+#loginBox .btns .b:hover{background:#1E3A6C}
+#loginBox .btns .b.alt{background:#fff;color:#14284B}
+#loginBox .lk a{color:#1E3A6C;cursor:pointer}
+#loginBox .of{margin:18px 0 0;padding-top:12px;border-top:1px solid #E1E5EC;text-align:center;font-size:12px;color:#6B7488}
+</style>
   <div class="card noprint" id="loginBox" style="display:none;max-width:420px;margin:30px auto">
+    <div class="oh"><i aria-hidden="true">🎓</i><b>কাশিয়ানী জি.সি. পাইলট উচ্চ বিদ্যালয়</b><small>কাশিয়ানী, গোপালগঞ্জ</small><span>শিক্ষক লগইন</span></div>
     <div id="aMsg" role="alert"></div>
     <div style="text-align:right;font-size:11px;color:#9aa3a8;margin:-6px 0 6px">Version ms-2026.11.23</div>
-    <h2 style="margin:0 0 12px;font:700 20px 'Noto Serif Bengali',serif">🔐 Login</h2>
+    <h2 style="margin:0 0 12px;font:700 20px 'Noto Serif Bengali',serif">লগইন করুন</h2>
     <form id="loginForm">
-      <label>Email</label><input type="email" id="lEmail" required autocomplete="username">
-      <label style="margin-top:10px">Password</label><div class="pw"><input type="password" id="lPass" required autocomplete="current-password"><button type="button" class="eye" tabindex="-1" title="Show/Hide" onclick="togglePw('lPass',this)">👁️</button></div>
-      <label class="rem"><input type="checkbox" id="remEmail" checked> Remember email on this device</label>
-      <div class="btns"><button class="b" id="lBtn" type="submit">Sign in</button></div>
-      <div class="lk"><a onclick="authStep('forgotForm')">🔑 Forgot password?</a><a onclick="authStep('signupForm')">🆕 Create new account</a></div>
+      <label>ইমেইল</label><input type="email" id="lEmail" required autocomplete="username">
+      <label style="margin-top:10px">পাসওয়ার্ড</label><div class="pw"><input type="password" id="lPass" required autocomplete="current-password"><button type="button" class="eye" tabindex="-1" title="Show/Hide" onclick="togglePw('lPass',this)">👁️</button></div>
+      <label class="rem"><input type="checkbox" id="remEmail" checked> এই ডিভাইসে ইমেইল মনে রাখুন</label>
+      <div class="btns"><button class="b" id="lBtn" type="submit">লগইন</button></div>
+      <div class="lk"><a onclick="authStep('forgotForm')">পাসওয়ার্ড ভুলে গেছেন?</a><a onclick="authStep('signupForm')">নতুন অ্যাকাউন্ট খুলুন</a></div>
     </form>
     <form id="otpForm" style="display:none">
       <p style="margin:0 0 8px;font-size:13px"><b id="otpTo"></b> A 6-digit code has been sent to this address.</p>
@@ -894,6 +926,7 @@ tr.editing td input[data-f]{background:#FFF4D6}
       <div class="btns col"><button class="b" id="rBtn" type="submit">Change password</button><button class="b alt" type="button" onclick="authStep('loginForm')">← Back to login</button></div>
       <div class="lk"><a id="rResend" onclick="resendReset()">Resend code<span id="rTimer"></span></a><a onclick="authStep('forgotForm')">Change email</a></div>
     </form>
+    <p class="of">শুধু অনুমোদিত শিক্ষকদের ব্যবহারের জন্য</p>
   </div>
 
   <div class="card noprint" id="promoBox" style="display:none">
@@ -994,6 +1027,16 @@ tr.editing td input[data-f]{background:#FFF4D6}
       </div>
     </div>
     <div class="tw"><table id="tbl"></table></div>
+    <div class="addst noprint">
+      <button type="button" class="b ok" id="addBtn">➕ শিক্ষার্থী যোগ</button>
+      <div id="addForm" hidden>
+        <input id="addRoll" type="text" inputmode="numeric" maxlength="6" placeholder="রোল" aria-label="রোল">
+        <input id="addName" type="text" maxlength="120" placeholder="শিক্ষার্থীর নাম" aria-label="শিক্ষার্থীর নাম">
+        <button type="button" class="b ok" id="addOk">যোগ করুন</button>
+        <button type="button" class="b" id="addNo">বাতিল</button>
+        <span id="addMsg" role="alert"></span>
+      </div>
+    </div>
     <div class="note"><b>Note:</b> <span contenteditable="true">This marksheet was prepared by the respective subject teacher.</span></div>
     <div class="sigs on"><div><b>Prepared by</b><small>Subject Teacher</small></div><div><b>Checked by</b><small>Examination<br>Secretary</small></div><div><b>Headteacher</b><small>(Signature &amp; Seal)</small></div></div>
   </div>
@@ -1408,18 +1451,20 @@ function render(k, exam, year) {
   let h = `<colgroup><col style="width:5%"><col style="width:8%"><col style="width:${nameW}%"><col style="width:11%">${fields.map(() => `<col style="width:${fw}%">`).join("")}<col style="width:7%"><col style="width:8%"><col style="width:9%"><col><col class="ed" style="width:6%"></colgroup>` +
     `<thead><tr><th rowspan="2">SL.<br>NO.</th><th rowspan="2">ROLL<br>NO.</th><th rowspan="2">NAME OF STUDENT</th><th rowspan="2">GROUP</th><th colspan="${fields.length + 2}">Marks Obtained</th><th rowspan="2">Letter<br>Grade</th><th rowspan="2">Remarks</th><th rowspan="2" class="ed noprint">Edit</th></tr><tr>` +
     fields.map((f) => VC(FN[f])).join("") + VC("Total") + VC("GPA") + "</tr></thead><tbody>";
+  students.forEach((s) => { s._n0 = s.name; });
+  students.forEach((s, i) => { h += rowHtml(s, i); });
+  $("tbl").innerHTML = h + "</tbody>";
+  $("sheet").style.display = "block"; $("saveBtn").disabled = $("printBtn").disabled = false;
+  [...$("tbl").tBodies[0].rows].forEach(upd); summary(); addOpen(false);
+}
+
+function rowHtml(s, i) {
   const _gm = String((CTX && CTX.class_key) || $("secSel").value).match(/^(9|10)_(SCI|HUM|BUS)_/);
   const divText = _gm ? GRP_BN[_gm[2]] : DEFAULT_REMARK;   // Class 9/10: show group
   const pad = (v) => (v !== "" && /^\d$/.test(v) ? "0" + v : v);
-  students.forEach((s) => { s._n0 = s.name; });
-  students.forEach((s, i) => {
-    h += `<tr data-id="${esc(s.id)}" class="${s._st === "approved" ? "ap" : ""}${s._st ? " lk" : ""}"><td class="sn">${String(i + 1).padStart(2, "0")}</td><td class="num">${esc(String(s.roll).padStart(3, "0"))}</td><td class="nm">${esc(s.name)}</td><td class="dv">${esc(divText)}</td>` +
+  return `<tr data-id="${esc(s.id)}" class="${s._st === "approved" ? "ap" : ""}${s._st ? " lk" : ""}"><td class="sn">${String(i + 1).padStart(2, "0")}</td><td class="num">${esc(String(s.roll).padStart(3, "0"))}</td><td class="nm">${esc(s.name)}</td><td class="dv">${esc(divText)}</td>` +
       fields.map((f) => `<td><input type="text" inputmode="decimal" data-mx="${cfg[f + "_max"]}" placeholder="/${cfg[f + "_max"]}" data-f="${f}" value="${esc(pad(orig[s.id][f]))}"${s._st ? " disabled" : ""}></td>`).join("") +
       `<td class="tot num"></td><td class="gp num"></td><td class="gr num"></td><td><input class="rm" value=""></td><td class="ed noprint"><input type="checkbox" title="Tick to edit these marks"></td></tr>`;
-  });
-  $("tbl").innerHTML = h + "</tbody>";
-  $("sheet").style.display = "block"; $("saveBtn").disabled = $("printBtn").disabled = false;
-  [...$("tbl").tBodies[0].rows].forEach(upd); summary();
 }
 
 function upd(tr) {
@@ -1579,6 +1624,52 @@ async function flush(manual) {
 }
 $("saveBtn").onclick = () => flush(true);
 
+
+// ===== তালিকায় নেই এমন নতুন শিক্ষার্থী যোগ =====
+function addOpen(open) {
+  $("addForm").hidden = !open; $("addBtn").hidden = open;
+  $("addRoll").value = $("addName").value = $("addMsg").textContent = "";
+  if (open) $("addRoll").focus();
+}
+async function addStudent() {
+  if (!CTX || $("addOk").disabled) return;
+  const roll = $("addRoll").value.trim().replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
+  const name = $("addName").value.trim().replace(/\s+/g, " ");
+  const say = (t) => ($("addMsg").textContent = t);
+  if (!/^\d+$/.test(roll) || Number(roll) < 1) return say("সঠিক রোল লিখুন।");
+  if (!name) return say("নাম লিখুন।");
+  const dup = students.find((x) => Number(x.roll) === Number(roll));
+  if (dup) return say("এই রোল আগে থেকেই আছে: " + dup.name);
+  const ctx = CTX;
+  $("addOk").disabled = true; say("⏳ যোগ হচ্ছে…");
+  try {
+    const st = await api("pmAddStudent", TOKEN, ctx.class_key, ctx.exam_year, { roll: Number(roll), name });
+    if (!st || st.id == null) throw new Error("সার্ভার থেকে শিক্ষার্থীর ID আসেনি");
+    if (CTX !== ctx) return addOpen(false);   // এর মধ্যে অন্য শিট লোড হয়েছে
+    st._st = ""; st._by = ""; st._n0 = st.name;
+    orig[st.id] = {}; fields.forEach((f) => (orig[st.id][f] = ""));
+    let i = students.findIndex((x) => rn(x.roll) > rn(st.roll)); if (i < 0) i = students.length;
+    students.splice(i, 0, st);
+    // পুরো টেবিল নতুন করে আঁকা হয় না, তাই অসংরক্ষিত নম্বর অক্ষত থাকে
+    const tb = $("tbl").tBodies[0], t = document.createElement("template");
+    t.innerHTML = rowHtml(st, i);
+    const tr = t.content.firstElementChild;
+    tb.insertBefore(tr, tb.rows[i] || null);
+    [...tb.rows].forEach((r, n) => (r.cells[0].textContent = String(n + 1).padStart(2, "0")));
+    $("q").value = ""; $("q").oninput();
+    upd(tr); summary(); addOpen(false);
+    const first = tr.querySelector("input[data-f]"); if (first) first.focus();
+    msg("✔ " + st.name + " যোগ হয়েছে।", true);
+  } catch (e) { say("❌ যোগ হয়নি: " + e.message); }
+  finally { $("addOk").disabled = false; }
+}
+$("addBtn").onclick = () => addOpen(true);
+$("addNo").onclick = () => addOpen(false);
+$("addOk").onclick = addStudent;
+$("addForm").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") addOpen(false);
+  else if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); addStudent(); }
+});
 
 // ===== প্রিন্ট =====
 $("printBtn").onclick = () => {
