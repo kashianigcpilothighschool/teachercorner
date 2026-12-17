@@ -2129,7 +2129,7 @@ const SEED = {
 const PEOPLE = {}; { const saved = lsGet(LS.people, {}); new Set(Object.keys(SEED).concat(Object.keys(saved))).forEach((n) => { PEOPLE[n] = Object.assign({}, SEED[n], saved[n]); }); }
 
 /* ---------- ধরন অনুযায়ী ঘর ও লেখা ---------- */
-const SCHOOL = "কাশিয়ানী জি.সি.পাইলট উচ্চ বিদ্যালয়";
+const SCHOOL = "কাশিয়ানী গিরীশ চন্দ্র পাইলট উচ্চ বিদ্যালয়";
 const ADDR6 = ["father","mother","village","post","upazila","district"];
 const curName = () => normName($("nameSel").value === "__other" ? $("nameIn").value : $("nameSel").value);
 const V = (id) => val(id);
@@ -2569,7 +2569,7 @@ td.w{white-space:pre-wrap;word-break:break-word;min-height:12mm}
   <div class="stage">
     <div class="sheet" id="sheet">
       <div class="head">
-        <div class="sch">কাশিয়ানী জি.সি.পাইলট উচ্চ বিদ্যালয়</div>
+        <div class="sch">কাশিয়ানী গিরীশ চন্দ্র পাইলট উচ্চ বিদ্যালয়</div>
         <div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div>
         <div class="rule"></div>
         <div class="pill">পাঠ পরিকল্পনা</div>
@@ -3480,7 +3480,7 @@ function drawTargets() {
   if (cur && [...$("vTarget").options].some((o) => o.value === cur)) $("vTarget").value = cur;
 }
 function headHTML(metaL, metaR) {
-  return `<div class="head"><div class="sch">কাশিয়ানী জি.সি.পাইলট উচ্চ বিদ্যালয়</div><div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div><div class="rule"></div>` +
+  return `<div class="head"><div class="sch">কাশিয়ানী গিরীশ চন্দ্র পাইলট উচ্চ বিদ্যালয়</div><div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div><div class="rule"></div>` +
     `<div class="pill">${esc(S.title || "সাপ্তাহিক ক্লাস রুটিন")}${S.year ? " — " + esc(bn(S.year)) : ""}</div></div>` +
     `<div class="meta"><span>${metaL}</span><span>${metaR}</span></div>`;
 }
@@ -3802,7 +3802,7 @@ function renderPaper() {
   const tm = [S.th && +S.th ? bn(+S.th) + " ঘণ্টা" : "", S.tm && +S.tm ? bn(+S.tm) + " মিনিট" : ""].filter(Boolean).join(" ");
   const info = [["বিষয়", S.subj], ["শ্রেণি", S.cls], ["সময়", tm], ["পূর্ণমান", num(S.full) ? fmt(num(S.full)) : ""]];
   if (S.date) info.push(["তারিখ", bdate(S.date)]);
-  let h = `<div class="head"><div class="sch">কাশিয়ানী জি.সি.পাইলট উচ্চ বিদ্যালয়</div><div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div>` +
+  let h = `<div class="head"><div class="sch">কাশিয়ানী গিরীশ চন্দ্র পাইলট উচ্চ বিদ্যালয়</div><div class="adr">কাশিয়ানী, গোপালগঞ্জ।</div>` +
     (S.exam.trim() ? `<div class="exam">${esc(S.exam)}</div>` : "") + `<div class="rule"></div></div>` +
     `<div class="info">${info.map((x) => `<div><b>${x[0]} :</b> ${esc(x[1])}</div>`).join("")}</div>`;
   if (S.gen.trim()) h += `<div class="gen"><b>নির্দেশনা :</b> ${esc(S.gen)}</div>`;
